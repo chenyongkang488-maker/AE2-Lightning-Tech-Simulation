@@ -10,6 +10,10 @@ public enum LaserKind {
     CORE("collapse_core"),
     RECEIVER("particle_constrainer");
 
+    public boolean isRingMatrix() {
+        return this == CONSTRAINT || this == ENHANCEMENT || this == BURST || this == FOCUS;
+    }
+
     private final String id;
     LaserKind(String id) { this.id = id; }
     public String id() { return id; }

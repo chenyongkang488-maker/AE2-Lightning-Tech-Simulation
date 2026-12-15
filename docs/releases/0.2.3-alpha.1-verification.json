@@ -1,0 +1,159 @@
+{
+  "version": "0.2.3-alpha.1",
+  "artifacts": [
+    {
+      "file": "lightning-tech-simulation-0.2.3-alpha.1.jar",
+      "checked_entries": 652,
+      "bytes": 2230165,
+      "sha256": "872ad013b1c88dd4ec6895babd80b9b61e5933c969a5078ef4bf2f9f338c6568"
+    },
+    {
+      "file": "lightning-tech-simulation-0.2.3-alpha.1-sources.jar",
+      "checked_entries": 327,
+      "bytes": 1052044,
+      "sha256": "30882d498df6a152b58f99114460bf266ec6363907dc9e65aefd6f69daf74767"
+    }
+  ],
+  "date": "2026-12-12",
+  "base": "v0.2.2 (b0b1d2f2cdaca0e112de9f9743f8cc6559952aa2)",
+  "resonance_source": "0.2.2-alpha.10 development tree, retaining release JEI compatibility and recipes",
+  "environment": {
+    "java": "21.0.12.1+1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.252",
+    "gradle": "8.8"
+  },
+  "window": {
+    "status": "passed_with_notes",
+    "mode": "NeoForge runClient, 854x480, GUI 2, zh_cn",
+    "source_world": "alpha28-resonance-review",
+    "copy": "resonance-023a1-copy",
+    "recipe": "resonance_review:visual_six",
+    "progress_before_and_after_rejoin": 55000,
+    "loaded_slots": [
+      60,
+      48,
+      56,
+      64,
+      64,
+      64
+    ],
+    "after_insert": [
+      60,
+      48,
+      120,
+      64,
+      64,
+      64
+    ],
+    "after_first": [
+      56,
+      32,
+      112,
+      64,
+      64,
+      64
+    ],
+    "after_second": [
+      52,
+      16,
+      104,
+      64,
+      64,
+      64
+    ],
+    "options_restored_sha256": "93c44d28bec2e3320e387a8121f369f801881b0c8f4d7e3a9b77bdd2f763e6b8",
+    "original_region_sha256": "c300c626d4a624ea883364a7f2070e514d5605b1c4d69fce76a8deb6debfd3ca",
+    "log_sha256": "be3b3fe6898a7931318434afda6b52091aad03b16202365aa962fdccd0a0263b",
+    "screenshots": {
+      "0.2.3-alpha.1/window/old-down-port.png": "e2d6f7ef506864b2e017f365379cd9009f8a27f7d0abf31540a9c75625908810",
+      "0.2.3-alpha.1/window/controller-stock.png": "0fa28706c523b77662c97ed1e17a23febf4dfe1ec29ef2db02da5f1838d287db",
+      "0.2.3-alpha.1/window/front-fill.png": "76f8a34273b0d0e73c7b396de0445aa31bba87ad8fb860b2ec5c7f06e7a33772",
+      "0.2.3-alpha.1/window/water-in.png": "b7ed964fddb8816de632de50e7e71679ae7aaa6450358b0ca3edc276c401a8fe",
+      "0.2.3-alpha.1/window/water-back.png": "4a0e551e815e5494efdae0f86308fef01e9a7520003980f8f81950e31625559a",
+      "0.2.3-alpha.1/window/six-active.png": "8e0115215f6e6e1ac48135000822e343ec1ddc50861dc6eb7b23a606d5a344a7",
+      "0.2.3-alpha.1/window/up-closed.png": "1a72826112f7e8e0f5c4f838a5b8f7fcbb97e798fe595e16ea43ad1ae3e7595c",
+      "0.2.3-alpha.1/window/paused.png": "a588b4d5a8721d9a509aa795f3dbda544b967e343b1d4a1bced2d9b0ed242d6f",
+      "0.2.3-alpha.1/window/oblique-view.png": "a7bc8ae30f8d51e14263c5131727a191a4d502b8a99ac190ad51cdbb0ee72e41",
+      "0.2.3-alpha.1/window/front-closeup.png": "ba338ad31f564c2d449bcfff665ab4b6bf95a9f5ee3331655995220490fc9125",
+      "0.2.3-alpha.1/window/check-progress.png": "07b6072848bd1a76d0e96907dba0c0a460b0d5fb64a5a9205cb68b512f737d15",
+      "0.2.3-alpha.1/window/one-result.png": "fd08c1d7ef871ac937eefb4719f605f3c532de9f6b6672d35986a80d4c42c571",
+      "0.2.3-alpha.1/window/inventory.png": "9019bba03027a3bda1ce58b0feff969a62f52838a354060efd92e10e7ade3516",
+      "0.2.3-alpha.1/window/jei-t2.png": "d2711fc94451b9c362a291df72790e32bcbc4e1577e7018db7a47cb9bb3af5a8",
+      "0.2.3-alpha.1/window/assembly-reset.png": "addf8615303d4afed5d5e3d889fabd6e42ace2ba9e53de4700a7a5a74d2e85c4",
+      "0.2.3-alpha.1/window/jei-rotated.png": "b06e91c871da3d2f56738aabe637578547f36eb76e2b59e86fedd9ad269763ef",
+      "0.2.3-alpha.1/window/reloaded-inventory.png": "e60f98cde8f9b28fd7bc7badd382080a998e12ab73cf2522147618ad2c89363d",
+      "0.2.3-alpha.1/window/restart-optics.png": "6f4e671975531c4f6db8746c1d86bd57ea7843e531b9d91fa8f348abe7aa777a",
+      "0.2.3-alpha.1/window/restored-optics.png": "1176d2922a736f327abc890137175644b5a3c06359d8ed30f88124056a49191f",
+      "0.2.3-alpha.1/window/resume-after-reload.png": "021728ff5f140920e0975d82697a4463caa7bb43322518e1b927f8be1433ad44",
+      "0.2.3-alpha.1/window/after-commit.png": "08ed4b783d1cd05b3bf72e0a58a8b434544021d542a9baf4f3c451e00654314c",
+      "0.2.3-alpha.1/window/cancel-confirm.png": "0b14e3c9a54b6d4ac2ada8719e5755ab490256eb3c8cc2ae93f0da8b885cef73",
+      "0.2.3-alpha.1/window/title-final.png": "67578e3ae84d21bd82ebd92359a2456091cc53214d2a9eda3656d64a1f3a9780"
+    },
+    "exit_code": 0,
+    "mcp_listener_closed": true
+  },
+  "verified_dependency_pins": 15,
+  "sulfur_fixture_sha256": "7de4018f8475874347bd8dc5b7551cad80c31446de8daae7c86aee5480f9c80a",
+  "junit": {
+    "tests": 164,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gametest": {
+    "current-sulfur": {
+      "required_passed": 612,
+      "options": "-PjeiTests -PmekTests -PsulfurTests",
+      "log_sha256": "49c2dbaba442faabd210f9a12024347a094ef945d8f3692cae95628706905038"
+    },
+    "current-mek": {
+      "required_passed": 612,
+      "options": "-PjeiTests -PmekTests",
+      "log_sha256": "d722581a3bab3b498a47cbc14016919fc39e38138b9b02cff4017062e3e6f68a"
+    },
+    "beta2": {
+      "required_passed": 612,
+      "options": "-PjeiTests '-PjeiRuntimeVersion=19.44.0.403' '-Pae2ltRuntimeVersion=2.1.2-beta2' '-PthunderboltRuntimeVersion=2.0.3-beta2'",
+      "log_sha256": "f77ea6f2e1fcbb8c8f72de7bd74c7f44e3ca25d880aac942b533232b8cac0a6e"
+    },
+    "legacy": {
+      "required_passed": 612,
+      "options": "-PjeiTests '-PjeiRuntimeVersion=19.44.0.403' '-Pae2RuntimeVersion=19.2.17' '-Pae2ltRuntimeVersion=2.1.0' '-PthunderboltRuntimeVersion=2.0.0'",
+      "log_sha256": "4e61af6c76179a47254ef0232a920373fcdab192125308ebc40a438b7f4f3b95"
+    },
+    "bare": {
+      "required_passed": 612,
+      "options": "",
+      "log_sha256": "60f55255a28002481819de4d549331134f6b01774e6ef002a41a34b467a2d3d9"
+    }
+  },
+  "resource_checks": [
+    "verify-laser-manufacturing",
+    "verify-laser-resources",
+    "verify-multiblock-resources",
+    "verify-output-interface",
+    "verify-resonance-art",
+    "verify-resonance-resources",
+    "verify-transcendent-crystal",
+    "verify-workstation-resources"
+  ],
+  "art": {
+    "passed": true,
+    "shell_boxes": 45,
+    "shell_quads": 270,
+    "glass_quads": 24,
+    "triangles": 588,
+    "six_aperture_tunnels": "clear",
+    "editor_runtime_parity": "exact"
+  },
+  "release_compatibility": {
+    "prior_paths_retained": 947,
+    "prior_public_classes_and_public_protected_descriptors_outside_gametest": 3027,
+    "missing": 0
+  },
+  "diagnostics": [
+    "AE2LT overloaded_power_supply loot and assembler/overload_processor (extendedae:config) warnings/errors also observed on 0.2.2",
+    "Negative save fixtures intentionally reference missing_mod:missing_result and removed_mod:ore_drop"
+  ]
+}

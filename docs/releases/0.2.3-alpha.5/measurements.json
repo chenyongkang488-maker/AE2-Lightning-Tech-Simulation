@@ -1,0 +1,137 @@
+{
+  "plain": {
+    "samples": [
+      "RING state 160 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING state 240 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING timing frames-470 frames=1084",
+      "RING toggle 470 false",
+      "RING state 510 config=false num=26 formed=26 active=26 owns=0 render=0 hidden=0 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING timing frames-750 frames=3664",
+      "RING toggle 750 true",
+      "RING state 790 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING timing frames-1030 frames=1237",
+      "RING toggle 1030 false",
+      "RING state 1070 config=false num=26 formed=26 active=26 owns=0 render=0 hidden=0 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING timing frames-1310 frames=4305",
+      "RING toggle 1310 true",
+      "RING state 1340 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING toggle 1360 false",
+      "RING state 1450 config=false num=26 formed=26 active=26 owns=0 render=0 hidden=0 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING toggle 1460 true",
+      "RING state 1510 config=true num=26 formed=25 active=25 owns=25 render=25 hidden=375 beam=26 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING state 1570 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, ENHANCEMENT, FOCUS, BURST]",
+      "RING coil 1636 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@1eb918ed particles=0",
+      "RING coil 1660 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@64f3657b particles=0",
+      "RING coil 1700 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@6d369f05 particles=0",
+      "RING coil 1750 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@643b1df9 particles=0",
+      "RING coil 1810 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@5d5db92b particles=0"
+    ],
+    "frame_times": {
+      "on": {
+        "frames": 2321,
+        "seconds": 19.996,
+        "fps": 116.1,
+        "median_ms": 8.01,
+        "p95_ms": 12.69
+      },
+      "off": {
+        "frames": 7969,
+        "seconds": 19.997,
+        "fps": 398.5,
+        "median_ms": 2.26,
+        "p95_ms": 4.54
+      }
+    }
+  },
+  "bsl": {
+    "samples": [
+      "RING state 160 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING state 240 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING timing frames-470 frames=1085",
+      "RING toggle 470 false",
+      "RING state 510 config=false num=26 formed=26 active=26 owns=0 render=0 hidden=0 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING timing frames-750 frames=2615",
+      "RING toggle 750 true",
+      "RING state 790 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING timing frames-1030 frames=1156",
+      "RING toggle 1030 false",
+      "RING state 1070 config=false num=26 formed=26 active=26 owns=0 render=0 hidden=0 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING timing frames-1310 frames=3646",
+      "RING toggle 1310 true",
+      "RING state 1340 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING toggle 1360 false",
+      "RING state 1450 config=false num=26 formed=26 active=26 owns=0 render=0 hidden=0 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING toggle 1460 true",
+      "RING state 1510 config=true num=26 formed=25 active=25 owns=25 render=25 hidden=375 beam=26 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING state 1570 config=true num=26 formed=26 active=26 owns=26 render=26 hidden=390 beam=28 kinds=[CONSTRAINT, FOCUS, BURST, ENHANCEMENT]",
+      "RING coil 1636 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@126b4c2c particles=2",
+      "RING coil 1660 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@5e05d8f8 particles=5",
+      "RING coil 1700 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@7719d8f0 particles=4",
+      "RING coil 1750 ready=true energy=10000 block=Block{minecraft:obsidian} hit=net.minecraft.world.phys.BlockHitResult@4b9d003b particles=2",
+      "RING mined=true FE=9800",
+      "RING coil 1762 ready=true energy=9800 block=Block{minecraft:air} hit=net.minecraft.world.phys.BlockHitResult@4ce0825d particles=2",
+      "RING dustPackets=0",
+      "RING coil 1810 ready=true energy=9800 block=Block{minecraft:air} hit=net.minecraft.world.phys.BlockHitResult@6f5fdf22 particles=0"
+    ],
+    "frame_times": {
+      "on": {
+        "frames": 2241,
+        "seconds": 19.997,
+        "fps": 112.1,
+        "median_ms": 8.53,
+        "p95_ms": 11.38
+      },
+      "off": {
+        "frames": 6261,
+        "seconds": 19.999,
+        "fps": 313.1,
+        "median_ms": 3.01,
+        "p95_ms": 4.92
+      }
+    }
+  },
+  "mining": [
+    "RING mining held=true target=(240.5, 151.62000000476837, 203.0)",
+    "RING coil 1636 ready=true energy=10000 block=Block{minecraft:deepslate}[axis=y] hit=net.minecraft.world.phys.BlockHitResult@64c52754 particles=0",
+    "RING coil 1660 ready=true energy=10000 block=Block{minecraft:deepslate}[axis=y] hit=net.minecraft.world.phys.BlockHitResult@2ae99657 particles=0",
+    "RING coil 1700 ready=true energy=10000 block=Block{minecraft:deepslate}[axis=y] hit=net.minecraft.world.phys.BlockHitResult@21fa667a particles=0",
+    "RING mining held=true target=(240.5, 151.62000000476837, 203.0)",
+    "RING coil 1722 ready=true energy=9800 block=Block{minecraft:air} hit=net.minecraft.world.phys.BlockHitResult@3d789233 particles=0",
+    "RING coil 1730 ready=true energy=9800 block=Block{minecraft:air} hit=net.minecraft.world.phys.BlockHitResult@62d772a4 particles=0",
+    "RING coil 1750 ready=true energy=9800 block=Block{minecraft:air} hit=net.minecraft.world.phys.BlockHitResult@63b2bb62 particles=0",
+    "RING coil 1762 ready=true energy=9800 block=Block{minecraft:air} hit=net.minecraft.world.phys.BlockHitResult@3c075069 particles=0",
+    "RING dustPackets=0",
+    "RING coil 1810 ready=true energy=9800 block=Block{minecraft:air} hit=net.minecraft.world.phys.BlockHitResult@ed09135 particles=0"
+  ],
+  "gameTests": {
+    "current-sulfur": 612,
+    "current-mek": 612,
+    "bare": 612,
+    "beta2": 612,
+    "legacy": 612
+  },
+  "junit": {
+    "tests": 173,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "release": {
+    "version": "0.2.3-alpha.5",
+    "tag": "v0.2.3-alpha.5",
+    "artifacts": [
+      {
+        "file": "lightning-tech-simulation-0.2.3-alpha.5.jar",
+        "checked_entries": 658,
+        "bytes": 2259428,
+        "sha256": "515adf8b0060f6d9ae5dc3fbd28e9ada51c6147c708ee1e0be045e90696e6d2e"
+      },
+      {
+        "file": "lightning-tech-simulation-0.2.3-alpha.5-sources.jar",
+        "checked_entries": 331,
+        "bytes": 1073319,
+        "sha256": "3fc3edf85a289ea72427411e393fd65f0011dab28ae3811b3e884a5294edd4b5"
+      }
+    ]
+  }
+}

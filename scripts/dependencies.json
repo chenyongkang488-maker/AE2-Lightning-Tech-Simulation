@@ -1,5 +1,75 @@
 [
   {
+    "file": "ae2lt-2.1.5.jar",
+    "url": "https://cdn.modrinth.com/data/ArHeh5Fz/versions/phRkpLot/ae2lt-2.1.5.jar",
+    "sha256": "849b6009b905b9ef07294c5955e4d82b0641187b50b8562096439c9f53e92737"
+  },
+  {
+    "file": "ae2lt-2.1.4-beta3.jar",
+    "url": "https://cdn.modrinth.com/data/ArHeh5Fz/versions/OkvUBTmh/ae2lt-2.1.4-beta3.jar",
+    "sha256": "8a59b5f07d35292e62e73cdcc4b739acf4e87c9a5a7c917b4447edc9bfd20d6f"
+  },
+  {
+    "file": "ae2lt-2.1.3.jar",
+    "url": "https://cdn.modrinth.com/data/ArHeh5Fz/versions/GGx4RqQt/ae2lt-2.1.3.jar",
+    "sha256": "4241f5757f4be2abd41efdb9ad15aaefeeb23960ccf5d9c4f4a1c92e481dfe3f"
+  },
+  {
+    "file": "ae2lt-2.1.2.jar",
+    "url": "https://cdn.modrinth.com/data/ArHeh5Fz/versions/wchBNoWt/ae2lt-2.1.2.jar",
+    "sha256": "5f4d6097895475c0b26c7ff9a478194edb7e32de7707153a5242655519f3103c"
+  },
+  {
+    "file": "thunderbolt-2.0.4.jar",
+    "url": "https://cdn.modrinth.com/data/M5jhzZXH/versions/zzGMQNC0/thunderbolt-2.0.4.jar",
+    "sha256": "c9b1cd7ec8b66e7b2ac630f47bec7bbc6722e6031a062134c932d9ee7a195bb2"
+  },
+  {
+    "file": "thunderbolt-2.0.3.jar",
+    "url": "https://cdn.modrinth.com/data/M5jhzZXH/versions/i3H7uX2O/thunderbolt-2.0.3.jar",
+    "sha256": "fe3be9a409f4d90da41e95ec1d6c8545d8c2004434dc23420442913c07a9f79f"
+  },
+  {
+    "file": "appliedenergistics2-19.2.20.jar",
+    "url": "https://cdn.modrinth.com/data/XxWD5pD3/versions/7Ac6mXbf/appliedenergistics2-19.2.20.jar",
+    "sha256": "219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077"
+  },
+  {
+    "file": "guideme-21.1.22.jar",
+    "url": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/QeYKsstN/guideme-21.1.22.jar",
+    "sha256": "108337ff98c706b18ed2fbec077b3337ba72c08f8b46a273534886280e89ef0d"
+  },
+  {
+    "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+    "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
+    "sha256": "792672a26e6f301916d2e234ca90311a3d9bc4ca2681fb2e4b967b07a97f0554"
+  },
+  {
+    "file": "mezz_config-1.21.1-neoforge-0.7.4-standalone.jar",
+    "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/EhHegHg5/mezz_config-1.21.1-neoforge-0.7.4-standalone.jar",
+    "sha256": "3c687ff594a02ea9b3231168e5c388ea1c4a382c7fd4bcfaee292281b30331c8"
+  },
+  {
+    "file": "Glodium-1.21-2.2-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/UhW5uCKw/versions/pfbmdJ3b/Glodium-1.21-2.2-neoforge.jar",
+    "sha256": "369e99753df0bdc90a38a8c52df4abb37baf6b18c6ca130af4c7bc75fb160a85"
+  },
+  {
+    "file": "Cucumber-1.21.1-8.0.16.jar",
+    "url": "https://cdn.modrinth.com/data/Rw1NrDzF/versions/8421rqFF/Cucumber-1.21.1-8.0.16.jar",
+    "sha256": "371f9551c676b76a39d5580be28f5cfeff364e131ad138fbf7108aeb2712f43f"
+  },
+  {
+    "file": "MysticalAgriculture-1.21.1-8.0.30.jar",
+    "url": "https://cdn.modrinth.com/data/C95ReXie/versions/5ujEK1jL/MysticalAgriculture-1.21.1-8.0.30.jar",
+    "sha256": "9dc63aa9564a348258d32b52b8c617f5d639e7983b71a41609ca1a0290cb48b3"
+  },
+  {
+    "file": "AppliedFlux-1.21-2.2.0-neoforge.jar",
+    "url": "https://mediafilez.forgecdn.net/files/10079/596/AppliedFlux-1.21-2.2.0-neoforge.jar",
+    "sha256": "cd465a3750f6111d52bc7d535d3f9d5f3deeadd3790b51c095301587389c0bd9"
+  },
+  {
     "file": "ae2lt-2.1.2-beta4.jar",
     "url": "https://github.com/AE2-Lightning-Tech-Reborn/AE2-Lightning-Tech-Reborn/releases/download/2.1.2-beta4/ae2lt-2.1.2-beta4.jar",
     "sha256": "132a8b673980ba5bb2ab0de9c1e8822bc2d25fff7190626054537b2a97f8c3cd"

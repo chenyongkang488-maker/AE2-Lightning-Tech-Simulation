@@ -13,6 +13,7 @@ public class OverloadSimulation {
     public static final String ID="overload_sim";
     public OverloadSimulation(IEventBus bus,ModContainer container){
         if(System.getProperty("neoforge.enabledGameTestNamespaces","").contains(ID))dev.overloadsim.gametest.CompatibilityFixtures.register();
+        container.registerConfig(ModConfig.Type.CLIENT,dev.overloadsim.config.ClientVisualSettings.SPEC,"overload_sim-client.toml");
         ModContent.register(bus);container.registerConfig(ModConfig.Type.COMMON,SimulationConfig.SPEC);
         container.registerConfig(ModConfig.Type.COMMON,dev.overloadsim.laser.LaserSettings.SPEC,"overload_sim-laser.toml");
         container.registerConfig(ModConfig.Type.COMMON,dev.overloadsim.config.MachineSettings.SPEC,"overload_sim-machines.toml");

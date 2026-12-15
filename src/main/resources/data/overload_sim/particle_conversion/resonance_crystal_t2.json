@@ -1,0 +1,9 @@
+{
+  "type": "overload_sim:particle_conversion",
+  "ingredient": {
+    "item": "overload_sim:resonance_crystal_t2"
+  },
+  "consumable_duration_ticks": 100,
+  "energy_per_particle": "4096GFE",
+  "input_energy_per_batch": "0.5PFE"
+}

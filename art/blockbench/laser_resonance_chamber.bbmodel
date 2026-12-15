@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "laser_resonance_chamber",
+  "resolution": {
+    "width": 32,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "chamber",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": 1,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": 1,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": 1,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "down"
+        }
+      },
+      "type": "cube",
+      "uuid": "652a8295-77f4-5f63-ae70-663350430225",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    }
+  ],
+  "outliner": [
+    "652a8295-77f4-5f63-ae70-663350430225"
+  ],
+  "textures": [
+    {
+      "uuid": "a6673c37-7d48-57e9-9fde-29fa12941f72",
+      "name": "laser_resonance_chamber.png",
+      "folder": "block",
+      "namespace": "overload_sim",
+      "relative_path": "../../src/main/resources/assets/overload_sim/textures/block/laser_resonance_chamber.png",
+      "uv_width": 32,
+      "uv_height": 32,
+      "width": 32,
+      "height": 32,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACQElEQVR4nMVXsUoDQRDdW7awFsEU1h5oERQLEUQ0RSxskk7yAVoFBFHIBwQEQbDSDwhWxsZCCxURxEIUixSxtlAQsRQsIrPJbOb2du/2vNM8OO5yNzfvzezsZM6byBU7bIAQ/mg+0mBmajYVwf3jXbQAltJBWgjbg+bFTqZE5cK28b5Xym91bMT1zZNMyGu7JasQYXqBEjfODlORV5bXlD8qxCigSaKnxMNDOXYzt6p+z98eGcl0m4+vV+UHhCAHzQKPih6I4VDYL0YFG7LR3zctKUdVFNa0V8/laX3El2eI0GajQ/eJnMJW7YHISdopeWtpg01e7inbxvODPB+8t0O+TGKBWyStdHCOIiDdrSoLiHAF8orfNJr6y7WMHoGZYMwPRW8D8or225O8iGvJIbgUZASQlyd9EddeB9yDzCSFqI0tyIvj78/AA9O+V+SW6PWipD66S9QH8vLKyiKDI6s0g2MQSgvVBOQVkd7IvleFpznErYcAO8gAFGNlfNraFxCicXplfKC3W3AKaYRt55oZW8uWwnu8AgvHZRfEicDoXYC83MnaICINeaKRzApY2xS9AHkFznyuHbFb3X5/KXrRQ/W7dkEA8gocEsqFeAFqa9F6IA0InruKQF5um9X0fy9oKrCt4EASFEG3HdjRBmTyhQBuWYS6CJxeQjCseajwbI1H84mcXDekcxsoD6iPaSq6jf6+aSb0TFNx1kMpFeA0Fdd6SkGIdTkSwBS5NQMD/zD5b4g4g7/+OPUG/Xn+A7CGI5QJw9oXAAAAAElFTkSuQmCC"
+    },
+    {
+      "uuid": "d93741aa-7e23-52d4-939e-c7bbecf24a2b",
+      "name": "laser_resonance_frame.png",
+      "folder": "block",
+      "namespace": "overload_sim",
+      "relative_path": "../../src/main/resources/assets/overload_sim/textures/block/laser_resonance_frame.png",
+      "uv_width": 32,
+      "uv_height": 32,
+      "width": 32,
+      "height": 32,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABUUlEQVR4nGPUknD/zzCAgEVdXB+vAhNDC4osOHP+BH4HMOAB6/Z2Mvz5SZH9DCzsgQxBzuWkO2Dd3k6GF/cosxzZLFyOYMGl4fSuDxji7Z3tYLqyvJIoPgw8voPbEYyB+mX/SbGcWIDuCBAwdRPAcAQjsgNAlu9Z/hRD47Q5k8B0VkoeWXxk4BIpjeIIRpgDQJav6DmNoWHV9jVgOswzBIWPC6Crg/GRQUSJKdwRjCAHgCxvK1nPQE9Q1QPJHYz/3/wf0IKIsTVh3cCWhGcIlFQ0d8DNlxcH1AFMA2o7AwMDS5WM/YA6gPF/w/H/IzsKlm7ZP6AOYBzoFhETwwADFkJNMpo7wITCNh+lgHHAK6PAga6OAwdDg4RhMDTJBqpRyoSuCKQApBCfgSA2IT4xloMARgjQomMioQTxGDbAiMsB1Oua4bacoANAgNad0wGvjAAJ6ss8sZg48gAAAABJRU5ErkJggg=="
+    }
+  ]
+}

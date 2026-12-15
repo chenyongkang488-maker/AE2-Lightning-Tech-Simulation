@@ -15,15 +15,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class StructurePreviewGameTests {
     @GameTest(template="empty")
-    public static void catalogHasAllEightNonChamberControllersAndExactRequiredMaterials(GameTestHelper h){
+    public static void catalogHasAllNonChamberControllersAndExactRequiredMaterials(GameTestHelper h){
         var layouts=StructurePreviewCatalog.layouts();
-        h.assertTrue(layouts.size()==8&&layouts.stream().map(StructurePreviewCatalog.Layout::controller).distinct().count()==8,"eight independent controller entries");
+        h.assertTrue(layouts.size()==9&&layouts.stream().map(StructurePreviewCatalog.Layout::controller).distinct().count()==9,"nine independent controller entries");
         h.assertTrue(layouts.stream().noneMatch(l->l.controller()==MultiblockContent.CONTROLLER.get()||l.controller()==LaserContent.machine(LaserKind.CORE)),"simulation chamber and single-block core excluded");
         for(var layout:layouts){
             var counts=new java.util.HashMap<net.minecraft.world.level.block.Block,Integer>();
             layout.materials().forEach(m->counts.put(m.block(),m.count()));
             h.assertTrue(counts.get(layout.controller())==1,"controller included exactly once");
-            if(layout.kind()==null){
+            if(layout.controller()==dev.overloadsim.resonance.ResonanceContent.CONTROLLER.get()){
+                h.assertTrue(counts.get(dev.overloadsim.resonance.ResonanceContent.FRAME.get())==67&&counts.get(dev.overloadsim.resonance.ResonanceContent.GLASS.get())==144&&counts.get(dev.overloadsim.resonance.ResonanceContent.PORT.get())==6,"resonance exact BOM");
+            }else if(layout.kind()==null){
                 h.assertTrue(layout.controller()==WorkstationContent.CONTROLLER.get()&&counts.size()==4&&counts.get(LaserContent.FRAME.get())==141&&counts.get(LaserContent.GLASS.get())==75&&counts.get(LaserContent.PORT.get())==1,"workstation BOM is141 frame75 glass1 port1 controller");
             }else switch(layout.kind()){
                 case EMITTER->h.assertTrue(counts.size()==4&&counts.get(LaserContent.FRAME.get())==36&&counts.get(LaserContent.SOURCE.get())==1&&counts.get(LaserContent.PORT.get())==1,"emitter BOM matches physical reactor");
@@ -77,6 +79,9 @@ public final class StructurePreviewGameTests {
                 var result=LaserAutoConstruction.build(player,host);
                 h.assertTrue(result.successful()&&host.formed(),"JEI template actually forms "+layout.kind());
                 host.setEnabled(false);
+            }else if(layout.controller()==dev.overloadsim.resonance.ResonanceContent.CONTROLLER.get()){
+                var host=(dev.overloadsim.resonance.ResonanceChamberBlockEntity)h.getLevel().getBlockEntity(origin);
+                var result=host.build(player);host.checkStructure();h.assertTrue(result.successful()&&host.formed(),"JEI resonance template forms");
             }else{
                 var host=(dev.overloadsim.workstation.HighEnergyWorkstationBlockEntity)h.getLevel().getBlockEntity(origin);
                 var result=host.build(player);host.checkStructure();

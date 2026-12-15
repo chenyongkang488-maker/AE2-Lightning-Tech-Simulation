@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.*;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.*;
@@ -22,11 +23,18 @@ public abstract class CoilHubScreenMixin extends AbstractContainerScreen<DeviceH
     @Shadow private void drawCheckbox(GuiGraphics g,int x,int y,boolean checked){throw new AssertionError();}
     @Shadow private void drawConfigValueButton(GuiGraphics g,int x,int y,String value,boolean editable,int mx,int my){throw new AssertionError();}
     @Shadow private void renderConfigScrollBar(GuiGraphics g,int count,int mx,int my){throw new AssertionError();}
-    @Unique private boolean overloadSim$coil(){var p=Minecraft.getInstance().player;return p!=null&&menu.getSelectedTab()==4&&CoilModules.isCoil(CoilHubAccess.weapon(p));}
+    @Unique private boolean overloadSim$coil(){var p=Minecraft.getInstance().player;return p!=null&&CoilHubAccess.isPersonal(menu)&&menu.getSelectedTab()==DeviceHubMenu.TAB_RAILGUN&&CoilModules.isCoil(CoilHubAccess.weapon(p));}
     @Unique private int overloadSim$value(int i){var values=menu.getModuleConfigValues();if(i>=values.size())return 0;try{return Integer.parseInt(values.get(i));}catch(NumberFormatException ignored){return 0;}}
     @Unique private boolean overloadSim$editable(int i){var values=menu.getModuleConfigEditable();return i<values.size()&&values.get(i);}
-    @Inject(method="railgunStack",at=@At("HEAD"),cancellable=true)
-    private static void weapon(Player p,CallbackInfoReturnable<ItemStack> cir){var s=CoilHubAccess.weapon(p);if(CoilModules.isCoil(s))cir.setReturnValue(s);}
+    // AE2LT 2.1.5 also queries other equipment wearers. Earlier builds pass Player.
+    @Inject(method={"railgunStack(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/item/ItemStack;",
+                    "railgunStack(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;"},
+            at=@At("HEAD"), cancellable=true, require=1, allow=1)
+    private static void weapon(@Coerce LivingEntity wearer, CallbackInfoReturnable<ItemStack> cir) {
+        if (!(wearer instanceof Player player)) return;
+        var stack = CoilHubAccess.weapon(player);
+        if (CoilModules.isCoil(stack)) cir.setReturnValue(stack);
+    }
     @Inject(method="mouseScrolled",at=@At("HEAD"),cancellable=true)
     private void coilSettingsScroll(double mx,double my,double horizontal,double vertical,CallbackInfoReturnable<Boolean> cir){
         if(!overloadSim$coil()||mx<leftPos+8||mx>leftPos+175||my<topPos+144||my>topPos+223)return;
@@ -64,7 +72,7 @@ public abstract class CoilHubScreenMixin extends AbstractContainerScreen<DeviceH
     }
     @Inject(method="renderTabTooltips",at=@At("HEAD"),cancellable=true)
     private void tooltip(GuiGraphics g,int mx,int my,int mask,CallbackInfo ci){
-        var p=Minecraft.getInstance().player;if(p!=null&&CoilModules.isCoil(CoilHubAccess.weapon(p))&&mx>=leftPos+145&&mx<leftPos+176&&my>=topPos&&my<topPos+25){
+        var p=Minecraft.getInstance().player;if(p!=null&&CoilHubAccess.isPersonal(menu)&&CoilModules.isCoil(CoilHubAccess.weapon(p))&&mx>=leftPos+145&&mx<leftPos+176&&my>=topPos&&my<topPos+25){
             g.renderTooltip(font,CoilHubAccess.weapon(p).getHoverName(),mx,my);ci.cancel();
         }
     }

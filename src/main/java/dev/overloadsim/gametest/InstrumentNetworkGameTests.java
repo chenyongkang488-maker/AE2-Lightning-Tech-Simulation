@@ -66,6 +66,17 @@ public final class InstrumentNetworkGameTests {
         h.getLevel().setBlockAndUpdate(corePos, LaserContent.machine(LaserKind.CORE).defaultBlockState());
         var core = (LaserMachineBlockEntity) h.getLevel().getBlockEntity(corePos);
         h.runAtTickTime(30, () -> {
+            // The public overload remained binary-compatible when AE2LT added reach checks.
+            if (java.util.Arrays.stream(FrequencyCardUsePacket.class.getDeclaredMethods())
+                    .anyMatch(method -> method.getName().equals("validInteraction"))) {
+                var target = machines.getFirst();
+                var pos = target.getBlockPos();
+                source.player().setPos(pos.getCenter().add(0, 32, 0));
+                FrequencyCardUsePacket.tryLinkWithCard(source.player(), source.card(), h.getLevel(),
+                        pos, Direction.UP, pos.getCenter());
+                h.assertTrue(FrequencyApi.getBoundFrequencyId(target).isEmpty(),
+                        "out-of-reach frequency card requests must not bind a machine");
+            }
             useCard(h, source, core);
             h.assertTrue(FrequencyApi.getBoundFrequencyId(core).isEmpty(), "collapse cores reject the real native frequency-card binding action");
             for (var machine : machines) {
@@ -389,6 +400,8 @@ public final class InstrumentNetworkGameTests {
     }
 
     private static void useCard(GameTestHelper h, Source source, AENetworkedBlockEntity machine) {
+        // AE2LT 2.1.2+ validates reach even for direct server-side card actions.
+        source.player().setPos(machine.getBlockPos().getCenter().add(0,1,0));
         FrequencyCardUsePacket.tryLinkWithCard(source.player(), source.card(), h.getLevel(), machine.getBlockPos(), Direction.UP, machine.getBlockPos().getCenter());
     }
 

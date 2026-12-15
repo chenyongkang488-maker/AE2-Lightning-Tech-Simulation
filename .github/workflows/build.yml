@@ -42,11 +42,20 @@ jobs:
         run: chmod +x gradlew
       - name: Download dependencies, build and run tests
         run: ./scripts/build.ps1 -GameTests
-      - name: Verify original upstream runtime with the same compiled classes
+      - name: Verify current NeoForge with JEI and optional integrations
         run: |
-          Copy-Item run-gametest/logs/latest.log run-gametest/logs/current-upstream.log
           $wrapper = if ($env:RUNNER_OS -eq 'Windows') { './gradlew.bat' } else { './gradlew' }
-          & $wrapper runGameTestServer '-Pae2RuntimeVersion=19.2.17' '-Pae2ltRuntimeVersion=2.1.0' '-PthunderboltRuntimeVersion=2.0.0' --no-daemon --console=plain
+          & $wrapper runGameTestServer '-PgameTestDirectory=run-gametest-current' '-PneoForgeVersion=21.1.268' '-PjeiTests' '-PmekTests' '-PcropTests' '-PfluxTests' --no-daemon --console=plain
+          if ($LASTEXITCODE -ne 0) { throw 'Current optional integrations failed.' }
+      - name: Verify beta4 preview compatibility
+        run: |
+          $wrapper = if ($env:RUNNER_OS -eq 'Windows') { './gradlew.bat' } else { './gradlew' }
+          & $wrapper runGameTestServer '-PgameTestDirectory=run-gametest-beta4' '-Pae2ltRuntimeVersion=2.1.2-beta4' '-PthunderboltRuntimeVersion=2.0.3-beta3' '-PjeiTests' '-PjeiRuntimeVersion=19.64.0.455' --no-daemon --console=plain
+          if ($LASTEXITCODE -ne 0) { throw 'Beta4 runtime failed.' }
+      - name: Verify original upstream runtime
+        run: |
+          $wrapper = if ($env:RUNNER_OS -eq 'Windows') { './gradlew.bat' } else { './gradlew' }
+          & $wrapper runGameTestServer '-PgameTestDirectory=run-gametest-legacy' '-PguideRuntimeVersion=21.1.19' '-Pae2RuntimeVersion=19.2.17' '-Pae2ltRuntimeVersion=2.1.0' '-PthunderboltRuntimeVersion=2.0.0' --no-daemon --console=plain
           if ($LASTEXITCODE -ne 0) { throw 'Original upstream runtime failed.' }
       - name: Verify artifacts and release tag
         run: |
@@ -70,5 +79,5 @@ jobs:
           path: |
             build/reports/tests/
             build/test-results/
-            run-gametest/logs/*.log
+            run-gametest*/logs/*.log
           if-no-files-found: warn

@@ -2,7 +2,7 @@
 
 机器运行数值与容量现在可通过主菜单模组列表的原生“配置”界面调整，见 [机器配置](MACHINE_CONFIGURATION.md)。本文下方未特别标注的固定数值描述默认配置；新 `MachineSettings` 参数使用 WORLD 重启缓存，重新进入世界后生效。公开旧常量继续代表兼容默认值，读取机器实际容量和运行阈值应使用对应实例访问器。旧 COMMON 配置键保持原路径，配方、产物与耗材数据包 API 保持可用。
 
-新增激光与粒子子系统见 [激光 API](laser-particle-api.md)。
+激光与粒子子系统见 [激光 API](laser-particle-api.md)。0.2.3-alpha.2 的专用结构件、换件升级、六口进料、配比、配方选择及批次保存见 [激光共振 API](laser-resonance-api.md)。
 
 矿物标签自动适配、生物掉落规则、第二版输出接口和诊断命令见 [兼容 API](compatibility-api.md)。本页的“启动扣费”和“加工时锁输入”描述仅用于单方块模拟室；多方块的完成结算与可随时编辑水晶见 [多方块 API](multiblock-api.md)。
 

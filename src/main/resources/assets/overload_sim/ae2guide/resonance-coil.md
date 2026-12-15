@@ -46,6 +46,8 @@ Remove the four dependent modules before removing Mimic. Protection events still
 
 Mining and melee each cost 200 FE by default. Base capacity is 10,000,000 FE. One upstream T1, T2 or T3 energy module replaces it with 1,000,000,000, 5,000,000,000 or 20,000,000,000 FE. Only one energy module may be installed; removing it retains stored FE and pauses further charging while above the remaining capacity. Lightning uses its lightning cost instead of mining FE.
 
+Mining keeps the normal block debris. Neither the miner nor nearby players see a pink mining trail. Charging, melee hits and right-click tool actions keep their effects.
+
 ## G settings and wrench
 
 G opens Lightning Tech's device hub. Select the weapon tab at the top right; it uses the held coil or railgun, main hand first. The module list and settings can scroll.

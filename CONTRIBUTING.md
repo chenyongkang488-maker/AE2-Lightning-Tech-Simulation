@@ -19,26 +19,23 @@ JUnit results appear in `build/test-results/test/`; GameTest logs in
 `run-gametest/logs/latest.log`. The GitHub workflow runs the same checks on
 Windows and Linux. It uploads build artifacts and reports and does not publish a release.
 
-Optional integration checks:
+The bootstrap manifest pins the optional test dependencies. Add `-PmekTests`
+for Mekanism, `-PcropTests` for Mystical Agriculture and Cucumber, `-PfluxTests`
+for Applied Flux and Glodium, or `-PjeiTests` for JEI and MezzConfig. The separate
+[sulfur test](docs/upstream-api-compatibility.md) also needs AllTheOres.
 
-- Mekanism: add `-PmekTests` to the Gradle command.
-- Mystical Agriculture: place `MysticalAgriculture-1.21.1-8.0.28.jar` and
-  `Cucumber-1.21.1-8.0.16.jar` in ignored `libs/`, then add `-PcropTests`.
-- Both: `gradlew.bat build runGameTestServer -PcropTests -PmekTests`.
-- Applied Flux: place `AppliedFlux-2.1.6.jar` and `Glodium-2.2.jar` in ignored
-  `libs/`, then add `-PfluxTests`.
-
-Compilation targets AE2 19.2.17 / AE2LT 2.1.0 / Thunderbolt 2.0.0. The default
-runtime uses AE2 19.2.18 / AE2LT 2.1.2-beta2 / Thunderbolt 2.0.3-beta2. To test the same
-classes against the original runtime without editing sources:
+Main sources compile against AE2 19.2.17 / AE2LT 2.1.0 / Thunderbolt 2.0.0.
+The default runtime uses AE2 19.2.20 / AE2LT 2.1.5 / Thunderbolt 2.0.4 /
+GuideME 21.1.22. To exercise the original runtime, run
 
 ```powershell
-.\gradlew.bat runGameTestServer '-Pae2RuntimeVersion=19.2.17' '-Pae2ltRuntimeVersion=2.1.0' '-PthunderboltRuntimeVersion=2.0.0'
+.\gradlew.bat runGameTestServer '-Pae2RuntimeVersion=19.2.17' '-Pae2ltRuntimeVersion=2.1.0' '-PthunderboltRuntimeVersion=2.0.0' '-PguideRuntimeVersion=21.1.19'
 ```
 
-Select another 1.21.1 loader with `'-PneoForgeVersion=21.1.255'`. For runtime
-version overrides, supply the corresponding JARs in `libs/`. The bootstrap
-manifest contains both tested upstream sets with SHA-256 checksums.
+Select the second tested loader with `'-PneoForgeVersion=21.1.268'`. Give each
+parallel run a separate checkout and use `-PgameTestDirectory=run-gametest-legacy`
+to keep its logs separate. The task checks the fresh server log for a complete run
+and a minimum of 613 required tests. See the [test matrix](docs/releases/0.2.3-verification.md).
 
 Do not install fixtures into a normal game. `src/gametest/resources` is loaded
 only by the GameTest run and excluded from release archives. Existing GameTest

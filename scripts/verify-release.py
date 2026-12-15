@@ -9,6 +9,31 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def verify_compiled_entries(jar, classifier):
+    """Check all three source sets, including the optional API and JEI adapters."""
+    sources = classifier == "-sources"
+    extension = ".java" if sources else ".class"
+    expected = {}
+    for group in ("main", "modernApi", "jeiCompat"):
+        folder = ROOT / "src" / group / "java" if sources else ROOT / "build/classes/java" / group
+        paths = list(folder.rglob("*" + extension))
+        if not paths:
+            raise ValueError(f"Missing {group} inputs in {folder}. Run gradlew build first.")
+        for path in paths:
+            entry = path.relative_to(folder).as_posix()
+            if entry in expected:
+                raise ValueError(f"Conflicting entry across source sets: {entry}")
+            expected[entry] = path
+    actual = {name for name in jar.namelist() if name.endswith(extension)}
+    if actual != expected.keys():
+        raise ValueError(f"JAR contents mismatch: missing {sorted(expected.keys()-actual)}, "
+                         f"unexpected {sorted(actual-expected.keys())}")
+    for entry, path in expected.items():
+        if jar.read(entry) != path.read_bytes():
+            raise ValueError(f"JAR bytes differ from {path}")
+    return len(expected)
+
+
 def verify(tag=None):
     versions = [
         line.split("=", 1)[1].strip()
@@ -37,6 +62,9 @@ def verify(tag=None):
             names = jar.namelist()
             if len(names) != len(set(names)):
                 raise ValueError(f"Duplicate ZIP entries in {path.name}")
+            if jar.testzip() is not None:
+                raise ValueError(f"Corrupt ZIP: {path.name}")
+            checked = verify_compiled_entries(jar, classifier)
             for entry, original in licenses.items():
                 if jar.read(entry) != original.read_bytes():
                     raise ValueError(f"Missing or changed license: {path.name}/{entry}")
@@ -47,8 +75,6 @@ def verify(tag=None):
                 expected_mods = tomllib.loads(template.replace("${mod_version}", version))
                 if mods != expected_mods or mod["version"] != version:
                     raise ValueError("Packaged version/author metadata mismatch")
-                if jar.testzip() is not None:
-                    raise ValueError("Corrupt JAR")
                 dependencies = {d["modId"] for d in mods["dependencies"]["overload_sim"]}
                 if dependencies != {"minecraft", "neoforge", "ae2", "ae2lt", "thunderbolt", "guideme"}:
                     raise ValueError("Required dependency declarations changed")
@@ -74,6 +100,7 @@ def verify(tag=None):
                         raise ValueError(f"Test fixture packaged: {source}")
         artifacts.append({
             "file": path.name,
+            "checked_entries": checked,
             "bytes": path.stat().st_size,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         })

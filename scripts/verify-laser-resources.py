@@ -58,6 +58,9 @@ def verify():
         assert read(ASSETS / f'models/item/{name}.json')['parent'] == f'overload_sim:block/{name}'
         loot = read(ROOT / f'src/main/resources/data/overload_sim/loot_table/blocks/{name}.json')
         assert loot['pools'][0]['entries'][0]['name'] == f'overload_sim:{name}', name
+    light = read(ASSETS / 'models/block/laser_light.json')
+    assert light['elements'] == [], 'Beam lights must stay invisible'
+    assert light['textures']['particle'] == read(ASSETS / 'models/block/laser_frame.json')['textures']['particle'], 'Beam lights must use the frame particle texture'
     assert read(ASSETS / 'models/block/laser_glass.json')['render_type'] == 'minecraft:translucent'
     glass_model = read(ASSETS / 'models/block/laser_glass.json')
     assert glass_model['textures']['glass'] == 'overload_sim:block/laser_pixel_atlas'

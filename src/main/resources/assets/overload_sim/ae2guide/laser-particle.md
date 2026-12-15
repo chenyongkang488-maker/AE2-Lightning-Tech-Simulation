@@ -122,6 +122,8 @@ For interval-based rules, use `particle_interval_ticks` instead of `input_energy
 
 Register Java hooks through `dev.overloadsim.api.LaserExtensions` during common setup. `registerModifier` changes beam strength/range; `registerTarget` handles a beam and `deactivate` releases its source; `registerFuelProvider` supplies stable `match/resolve` fuel IDs; `registerEnergySink` returns the actually accepted long FE amount and must not mutate resources when simulating. Duplicate IDs are rejected. The reference is `docs/laser-particle-api.md`.
 
+To reduce rendering work when many rings are visible, open Mods → Lightning Tech: Simulation → Configuration → Client Display → Rendering and turn off Unified ring matrix models. Constraint, enhancement, burst and focus matrices then show their original blocks without burst arcs. Lasers, costs and processing stay active. The option is on by default. Each player can change it without rebuilding.
+
 ## Flat rings and historical deflectors
 
 Constraint, enhancement, burst and focus matrices retain view-based placement: look up or down to place a flat ring for vertical light; look horizontally for an upright ring. For vertical light, construction-up is north and the ring center is three blocks north of the controller. Check the projection before automatic construction. Wrench rotation revalidates the structure; it does not move existing shell blocks.

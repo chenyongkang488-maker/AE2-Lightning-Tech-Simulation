@@ -1,5 +1,7 @@
 package dev.overloadsim.workstation;
 
+import dev.overloadsim.core.BeamTrace;
+
 import appeng.api.config.Actionable;
 import appeng.api.networking.*;
 import appeng.api.networking.security.*;
@@ -96,7 +98,7 @@ public final class HighEnergyWorkstationBlockEntity extends AENetworkedBlockEnti
         if(level==null)return false;var positions=List.of(WorkstationStructure.position(worldPosition,facing(),0,0,0),WorkstationStructure.position(worldPosition,facing(),6,0,0),WorkstationStructure.position(worldPosition,facing(),0,0,6),WorkstationStructure.position(worldPosition,facing(),6,0,6));
         for(var position:positions)if(!level.hasChunkAt(position))return false;return true;
     }
-    private boolean occupied(BlockPos position){return WorkstationStructureIndex.occupiedByOther(level,position,this)||dev.overloadsim.laser.LaserStructureIndex.occupiedByOther(level,position,this)||dev.overloadsim.multiblock.SimulationStructureIndex.occupiedByOther(level,position,this);}
+    private boolean occupied(BlockPos position){return dev.overloadsim.resonance.ResonanceStructureIndex.occupiedByOther(level,position,this)||WorkstationStructureIndex.occupiedByOther(level,position,this)||dev.overloadsim.laser.LaserStructureIndex.occupiedByOther(level,position,this)||dev.overloadsim.multiblock.SimulationStructureIndex.occupiedByOther(level,position,this);}
     public void checkStructure(){
         if(level==null||level.isClientSide||isRemoved())return;dirty=false;
         var cells=template();
@@ -276,8 +278,32 @@ public final class HighEnergyWorkstationBlockEntity extends AENetworkedBlockEnti
     public void loadMachine(CompoundTag tag,HolderLookup.Provider registries){loading=true;try{if(tag.hasUUID("Identity"))identity=tag.getUUID("Identity");inputs.load(tag.getCompound("Inputs"),registries);outputs.load(tag.getCompound("Outputs"),registries);inputTank.readFromNBT(registries,tag.getCompound("InputFluid"));outputTank.readFromNBT(registries,tag.getCompound("OutputFluid"));eject=tag.getBoolean("Eject");networkExport=tag.getBoolean("NetworkExport");lastParallel=Math.max(0,tag.getInt("LastParallel"));lastRecipe=tag.getString("LastRecipe");}finally{loading=false;}dirty=true;pending=null;progress=0;power=0;laserLease.clear();selectionRevision=-1;revision++;}
     @Override public void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);frequency.save(tag);tag.put("Workstation",saveMachine(registries));}
     @Override public void loadTag(CompoundTag tag,HolderLookup.Provider registries){super.loadTag(tag,registries);frequency.load(tag);loadMachine(tag.getCompound("Workstation"),registries);}
-    @Override protected void writeToStream(RegistryFriendlyByteBuf data){super.writeToStream(data);data.writeBoolean(formed());data.writeVarLong(currentPower());data.writeVarInt(progress);data.writeVarInt(lastParallel);data.writeUtf(lastRecipe);for(int slot=0;slot<9;slot++){ItemStack.OPTIONAL_STREAM_CODEC.encode(data,inputs.prototype(slot));data.writeVarInt(inputs.count(slot));}data.writeVarLong(laserThreshold());}
-    @Override protected boolean readFromStream(RegistryFriendlyByteBuf data){super.readFromStream(data);visualFormed=data.readBoolean();power=Math.max(0,data.readVarLong());progress=Math.clamp(data.readVarInt(),0,144000);lastParallel=Math.max(0,data.readVarInt());lastRecipe=data.readUtf();var next=new WorkstationBuffer();for(int slot=0;slot<9;slot++){var stack=ItemStack.OPTIONAL_STREAM_CODEC.decode(data);int count=Math.max(0,data.readVarInt());if(!stack.isEmpty())next.restore(slot,stack,count);}visualLaserThreshold=Math.max(0,data.readVarLong());loading=true;try{inputs.replace(next);}finally{loading=false;}publishMenuAnchors();return true;}
+    @Override protected void writeToStream(RegistryFriendlyByteBuf data){super.writeToStream(data);
+        if (BeamTrace.ENABLED && level != null)
+            BeamTrace.record("station-send", level.getGameTime(), worldPosition, currentPower(), 0, currentPower() > laserThreshold() ? 1 : 0);
+        data.writeBoolean(formed());data.writeVarLong(currentPower());data.writeVarInt(progress);data.writeVarInt(lastParallel);data.writeUtf(lastRecipe);for(int slot=0;slot<9;slot++){ItemStack.OPTIONAL_STREAM_CODEC.encode(data,inputs.prototype(slot));data.writeVarInt(inputs.count(slot));}data.writeVarLong(laserThreshold());}
+    @Override protected boolean readFromStream(RegistryFriendlyByteBuf data) {
+        boolean modelChanged = super.readFromStream(data);
+        boolean oldFormed = visualFormed;
+        visualFormed = data.readBoolean();
+        power = Math.max(0, data.readVarLong());
+        progress = Math.clamp(data.readVarInt(), 0, 144000);
+        lastParallel = Math.max(0, data.readVarInt());
+        lastRecipe = data.readUtf();
+        var next = new WorkstationBuffer();
+        for (int slot = 0; slot < 9; slot++) {
+            var stack = ItemStack.OPTIONAL_STREAM_CODEC.decode(data);
+            int count = Math.max(0, data.readVarInt());
+            if (!stack.isEmpty()) next.restore(slot, stack, count);
+        }
+        visualLaserThreshold = Math.max(0, data.readVarLong());
+        loading = true;
+        try { inputs.replace(next); } finally { loading = false; }
+        publishMenuAnchors();
+        if (BeamTrace.ENABLED && level != null)
+            BeamTrace.record("station-receive", level.getGameTime(), worldPosition, power, 0, power > visualLaserThreshold ? 1 : 0);
+        return modelChanged || oldFormed != visualFormed;
+    }
     @Override protected void saveVisualState(CompoundTag tag){super.saveVisualState(tag);tag.putBoolean("Formed",formed());tag.putLong("Power",currentPower());tag.putLong("LaserThreshold",laserThreshold());tag.putInt("Progress",progress);if(level!=null)tag.put("Inputs",inputs.save(level.registryAccess()));}
     @Override protected void loadVisualState(CompoundTag tag){super.loadVisualState(tag);visualFormed=tag.getBoolean("Formed");power=Math.max(0,tag.getLong("Power"));visualLaserThreshold=tag.contains("LaserThreshold")?Math.max(0,tag.getLong("LaserThreshold")):LASER_THRESHOLD;progress=Math.clamp(tag.getInt("Progress"),0,144000);if(level!=null)inputs.load(tag.getCompound("Inputs"),level.registryAccess());publishMenuAnchors();}
     private void publishMenuAnchors(){if(level!=null&&level.isClientSide){WorkstationMenuAnchors.publish(this);publishWorkstationVisuals();}}

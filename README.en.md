@@ -6,9 +6,15 @@ By **qiqi**. A **Minecraft 1.21.1 / NeoForge** addon for AE2 Lightning Tech.
 Grow reusable simulation crystals with lightning, then use an ME network
 to produce minerals, crops, wood and mob loot.
 
-Version **0.2.2** adds six-port deflectors, horizontal ring matrices, JEI structure previews,
-and the Primordial Module. It also supports the newer AE2 Lightning Tech dependency stack.
-Laser resonance processing is planned for a later release. See the [release notes](docs/release/0.2.2.en.md).
+[**Release 0.2.3**](docs/release/0.2.3.en.md) adds the [Laser Resonance Chamber](src/main/resources/assets/overload_sim/ae2guide/laser-resonance.md). Feed materials through any of six ports, supply two, four or six opposing beams and collect finished crystals at the controller. Back up your world before upgrading. Stable 0.2.2 cannot load the new chamber or crystals.
+
+Coil mining no longer creates pink trails. To show the original ring blocks without burst arcs, disable **Unified ring matrix models** under Client Display → Rendering, or set `renderFormedRingMatrices = false` in `config/overload_sim-client.toml`. Lasers and processing remain active.
+
+External beams have a steady bright core and a gently animated surface. Interior pink rays stay still. Late renewals get up to ten extra ticks of display time. Explicit stops and route changes apply immediately.
+
+For early test chambers only, keep the controller and replace generic parts manually. The chamber now requires 67 Resonance Frames, 144 Resonance Optical Glass and 6 Resonance Input Ports.
+
+All four budding crystal grades, Mekanism fluorite and sulfur support, the Primordial Module, six-port deflectors and JEI structure previews remain available.
 Use **Title screen → Mods → Lightning Tech: Simulation → Config** to tune
 machine values, capacities and the explosion switch. See [configuration instructions](docs/MACHINE_CONFIGURATION.md).
 
@@ -24,17 +30,22 @@ ZIP are development downloads, not game mods.
 | Required component | Supported version |
 | --- | --- |
 | Minecraft | 1.21.1 |
-| NeoForge | ≥21.1.252, <21.2; tested 21.1.252 for this release |
-| Applied Energistics 2 | ≥19.2.17, <20; tested 19.2.17 / 19.2.18 |
-| AE2 Lightning Tech | ≥2.1.0, <3; recommended main project 2.1.2-beta4, retaining Reborn 2.1.0 support |
-| Thunderbolt Core | ≥2.0.0, <3; recommended 2.0.3-beta3, retaining 2.0.0 support |
-| GuideME | ≥21.1.19, <21.2; tested 21.1.19 |
-| LDLib2 (required by newer AE2LT) | 2.2.42 tested with AE2LT 2.1.2-beta4 |
+| NeoForge | ≥21.1.252, <21.2. Tested 21.1.252 and 21.1.268 |
+| Applied Energistics 2 | ≥19.2.17, <20. Tested 19.2.17, 19.2.18 and 19.2.20 |
+| AE2 Lightning Tech | ≥2.1.0, <3. Recommended 2.1.5. Reborn 2.1.0 remains supported |
+| Thunderbolt Core | ≥2.0.0, <3. Recommended 2.0.4 |
+| GuideME | ≥21.1.19, <21.2. Tested 21.1.19 and 21.1.22 |
 
-Metadata admits later updates in these series; tested versions are listed separately.
-Future API changes may still require adaptation, and upstream dependency ranges
-also apply. Reborn and the current main project share mod IDs: install one set,
-never both. See the [0.2.2 compatibility matrix](docs/upstream-api-compatibility.md).
+The table lists the addon's version ranges. AE2LT 2.1.5 also requires AE2 ≥19.2.17
+and <19.3, and Thunderbolt ≥2.0.3 and <3. Install only one set of upstream mods
+because Reborn and the current project share mod IDs.
+
+To keep Pigmee blocks and items when upgrading to [AE2 Lightning Tech 2.1.5](https://github.com/AE2-Lightning-Tech-Reborn/AE2-Lightning-Tech-Reborn/releases/tag/2.1.5), back up your world and install a compatible version of Pigmee Craft before opening it.
+
+AE2LT 2.1.5 runs without LDLib2. The older 2.1.2-beta4 setup uses LDLib2 2.2.42.
+JEI is optional. We tested JEI 19.76.1.484 with MezzConfig 0.7.4.
+See [tested versions, limitations and screenshots](docs/releases/0.2.3-verification.md)
+and [runtime selection](docs/upstream-api-compatibility.md).
 Mekanism is optional; compatibility was tested with 10.7.19.85.
 Sulfur ore binding requires a provider such as AllTheOres.
 Minecraft and dependency binaries are not distributed by this repository.

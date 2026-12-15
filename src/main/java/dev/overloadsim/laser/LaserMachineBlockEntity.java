@@ -1,5 +1,8 @@
 package dev.overloadsim.laser;
 
+import dev.overloadsim.core.BeamTrace;
+import dev.overloadsim.core.BeamDisplayWindow;
+
 import appeng.api.networking.GridFlags;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.IGridNodeListener;
@@ -94,6 +97,7 @@ public final class LaserMachineBlockEntity extends AENetworkedBlockEntity implem
     double aeInputFraction, aeOutputFraction;
 
     boolean enabled = true;
+    private final BeamDisplayWindow opticalDisplay = new BeamDisplayWindow();
     long boost = 100_000, extremeLightning, coreRemainder, activeUntil, lastPower;
     private final dev.overloadsim.core.CoreCollapseCycle collapse = new dev.overloadsim.core.CoreCollapseCycle();
     int outputMask = 63, fuelRemaining, particleRemaining;
@@ -202,6 +206,12 @@ public final class LaserMachineBlockEntity extends AENetworkedBlockEntity implem
     public long currentPower() { return level != null && enabled && formed() && activeUntil > level.getGameTime() ? lastPower : 0; }
     public long collapseStartTick() { return collapse.startTick(); }
     void stopCollapseVisuals(){collapse.stop();}
+    /** Render only. Never use this deadline to drive a machine, light block or damage. */
+    public boolean opticalBeamVisible() {
+        return level != null && level.isClientSide && formed() && enabled && !segments.isEmpty()
+                && opticalDisplay.visible(level.getGameTime());
+    }
+
     public long activeUntil() { return activeUntil; }
     public int outputMask() { return outputMask; }
     public int inputMask() { return kind() == LaserKind.DEFLECTOR ? opticalInputMask : 0; }
@@ -251,7 +261,7 @@ public final class LaserMachineBlockEntity extends AENetworkedBlockEntity implem
         return true;
     }
     public void markStructureDirty() { structureDirty = true; }
-    private void clearBeam() { lights.clear(); segments = new ArrayList<>(); activeUntil = 0; lastPower = 0; collapse.stop(); }
+    private void clearBeam() { opticalDisplay.clear(); lights.clear(); segments = new ArrayList<>(); activeUntil = 0; lastPower = 0; collapse.stop(); }
     public void refreshLaserLights() { lights.refresh(); }
     public void sync() { saveChanges(); markForClientUpdate(); }
 
@@ -279,7 +289,7 @@ public final class LaserMachineBlockEntity extends AENetworkedBlockEntity implem
         for (var entry : template.entrySet()) {
             BlockPos pos = worldPosition.offset(entry.getKey());
             if (!level.hasChunkAt(pos)) { error = "unloaded"; break; }
-            if (LaserStructureIndex.occupied(level, pos, this)||dev.overloadsim.workstation.WorkstationStructureIndex.occupiedByOther(level,pos,this)) { error = "owned"; break; }
+            if (LaserStructureIndex.occupied(level, pos, this)||dev.overloadsim.workstation.WorkstationStructureIndex.occupiedByOther(level,pos,this)||dev.overloadsim.resonance.ResonanceStructureIndex.occupiedByOther(level,pos,this)) { error = "owned"; break; }
             if (LaserStructureIndex.touching(level, pos, this)) { error = "spacing"; break; }
             var state = level.getBlockState(pos);
             boolean match;
@@ -483,6 +493,7 @@ public final class LaserMachineBlockEntity extends AENetworkedBlockEntity implem
         receiverRebuildPending = kind() == LaserKind.RECEIVER && (tag.getBoolean("ReceiverRebuildPending")
                 || tag.getInt("ReceiverShapeVersion") < 1 && (wasFormed || particles.stored() > 0));
         aeInputFraction = fraction(tag.getDouble("AeInputFraction")); aeOutputFraction = fraction(tag.getDouble("AeOutputFraction"));
+        opticalDisplay.clear();
         segments = new ArrayList<>(); // Light paths are recomputed after loaded-world validation; saved paths cannot survive a stale owner.
     }
 
@@ -503,11 +514,17 @@ public final class LaserMachineBlockEntity extends AENetworkedBlockEntity implem
         data.writeVarInt(fuelRemaining); data.writeVarInt(particleRemaining); data.writeUtf(boundedText(activeFuel), 256); data.writeUtf(boundedText(status), 256);
         data.writeByte(particleDirection.get3DDataValue());
         int count = Math.min(128, segments.size()); data.writeVarInt(count);
+        if (BeamTrace.ENABLED && level != null && kind() == LaserKind.EMITTER)
+            BeamTrace.record("send", level.getGameTime(), worldPosition, lastPower, activeUntil, count);
         for (int index = 0; index < count; index++) segments.get(index).write(data);
     }
 
     @Override protected boolean readFromStream(RegistryFriendlyByteBuf data) {
-        super.readFromStream(data);
+        boolean modelChanged = super.readFromStream(data);
+        boolean oldFormed = visualFormed, oldPedestal = receiverPedestalLayout, oldLegacy = deflectorLegacyLayout;
+        int oldShape = deflectorShapeVersion;
+        var oldCenter = visualCenter;
+        var oldFacing = visualFacing;
         visualFormed = data.readBoolean(); visualNetworkActive = data.readBoolean(); enabled = data.readBoolean(); explosionTriggered = data.readBoolean();
         receiverPedestalLayout = data.readBoolean();
         deflectorLegacyLayout = data.readBoolean();
@@ -528,8 +545,17 @@ public final class LaserMachineBlockEntity extends AENetworkedBlockEntity implem
         int count = data.readVarInt(); if (count < 0 || count > 128) throw new IllegalArgumentException("laser segment count");
         var next = new ArrayList<LaserSegment>(count); for (int index = 0; index < count; index++) next.add(LaserSegment.read(data));
         segments = next;
+        if (level != null && level.isClientSide) {
+            opticalDisplay.receive(level.getGameTime(), activeUntil, visualFormed && enabled && lastPower > 0
+                    && next.stream().anyMatch(segment -> !segment.particle()));
+            if (BeamTrace.ENABLED && kind() == LaserKind.EMITTER)
+                BeamTrace.record("receive", level.getGameTime(), worldPosition, lastPower, activeUntil, count);
+        }
         publishReceiverVisuals();
-        return true;
+        // BE renderer state changes every renewal. Only baked geometry changes need a section rebuild.
+        return modelChanged || oldFormed != visualFormed || oldPedestal != receiverPedestalLayout
+                || oldLegacy != deflectorLegacyLayout || oldShape != deflectorShapeVersion
+                || !java.util.Objects.equals(oldCenter, visualCenter) || oldFacing != visualFacing;
     }
 
     @Override protected void saveVisualState(CompoundTag tag) {

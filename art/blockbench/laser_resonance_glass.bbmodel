@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "laser_resonance_glass",
+  "resolution": {
+    "width": 32,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "glass",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0.0,
+            0.0,
+            32.0,
+            32.0
+          ],
+          "cullface": "down"
+        }
+      },
+      "type": "cube",
+      "uuid": "3adc8716-91e1-5287-ae07-33ce8ffd8397",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    }
+  ],
+  "outliner": [
+    "3adc8716-91e1-5287-ae07-33ce8ffd8397"
+  ],
+  "textures": [
+    {
+      "uuid": "99273da8-07e5-57bf-9893-d2d6f12730d5",
+      "name": "laser_resonance_glass.png",
+      "folder": "block",
+      "namespace": "overload_sim",
+      "relative_path": "../../src/main/resources/assets/overload_sim/textures/block/laser_resonance_glass.png",
+      "uv_width": 32,
+      "uv_height": 32,
+      "width": 32,
+      "height": 32,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABJUlEQVR4nGNsTVj3nwEPOHP+BAMlwMTQAq88C7pA1S8uhja2b2C2q5sjGFMKdu/aj2E2DDDCQqCqJ5CBIW8nXIGXi48SAxXBtj1b7sEcwTDJnaGtZD1YnAmugoaWI5sJtiNvJ1ycCeYqfJYbGLMqY2NT4ghwSDBAHUDI8gtnf99FZ1PDEXAH0MtybHYxgQhsKZ1WlsMAzE4mbPmc1pbDAMhupoGyHAaYBtJyDAcgW0gPyzEcMBCAadQBDKNRMMCAadQBDKNRQEeArTXFRE/LkSs6uANMCLTbaWE5jA2ymwm53U5Py2F2MqG32+lhObJdTCAC1kSmpiMIWY7RLK+ioiOIsRyjWc4wyZ1qjsDWskLvmmH0DRmgAL1zSg1AVOcUF6B19xwARHjjU6VrRpAAAAAASUVORK5CYII="
+    }
+  ]
+}

@@ -27,13 +27,13 @@ public final class LaserPartBlock extends Block {
         return glass;
     }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return state.is(LaserContent.FRAME.get()) || state.is(LaserContent.PORT.get()) ? dev.overloadsim.multiblock.FrameMenuAccess.use(level,pos,player)
+        return state.is(LaserContent.FRAME.get()) || state.is(dev.overloadsim.resonance.ResonanceContent.FRAME.get()) || state.is(LaserContent.PORT.get()) ? dev.overloadsim.multiblock.FrameMenuAccess.use(level,pos,player)
                 : super.useWithoutItem(state,level,pos,player,hit);
     }
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())) {
             LaserStructureIndex.changed(level, pos, true);
-            dev.overloadsim.workstation.WorkstationStructureIndex.removed(level,pos);
+            dev.overloadsim.workstation.WorkstationStructureIndex.removed(level,pos);dev.overloadsim.resonance.ResonanceStructureIndex.removed(level,pos);dev.overloadsim.resonance.ResonanceShellVisuals.changed(level,pos);
         }
         super.onRemove(state, level, pos, next, moving);
     }

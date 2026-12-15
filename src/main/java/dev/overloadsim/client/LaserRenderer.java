@@ -1,5 +1,8 @@
 package dev.overloadsim.client;
 
+import dev.overloadsim.core.BeamTrace;
+import dev.overloadsim.laser.ReceiverShellVisuals;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.overloadsim.ModContent;
@@ -59,10 +62,24 @@ public final class LaserRenderer implements BlockEntityRenderer<LaserMachineBloc
             PreparedMachineMesh screen,PreparedMachineMesh core) {}
 
     public LaserRenderer(BlockEntityRendererProvider.Context context) { this.context = context; }
-    @Override public boolean shouldRenderOffScreen(LaserMachineBlockEntity be) { return be.formed(); }
+    void invalidateRing(LaserMachineBlockEntity host) {
+        skins.remove(host);
+        lighting.remove(host);
+        geometry.remove(host);
+    }
+
+    @Override public boolean shouldRenderOffScreen(LaserMachineBlockEntity be) {
+        return be.formed() && ReceiverShellVisuals.renderModel(be.kind());
+    }
     @Override public int getViewDistance() { return 128; }
 
+    @Override public boolean shouldRender(LaserMachineBlockEntity be, Vec3 camera) {
+        // The emitter may be beyond the view distance while a segment passes next to the camera.
+        return shouldRenderOffScreen(be) && getRenderBoundingBox(be).distanceToSqr(camera) <= 128 * 128;
+    }
+
     @Override public AABB getRenderBoundingBox(LaserMachineBlockEntity be) {
+        if (!ReceiverShellVisuals.renderModel(be.kind())) return new AABB(be.getBlockPos());
         AABB box = bodyBounds(be);
         int count = 0;
         for (LaserSegment segment : be.segments()) {
@@ -92,11 +109,14 @@ public final class LaserRenderer implements BlockEntityRenderer<LaserMachineBloc
 
     @Override public void render(LaserMachineBlockEntity be, float partial, PoseStack poses,
             MultiBufferSource buffers, int light, int overlay) {
-        if (be.getLevel() == null || !be.formed()) return;
+        if (be.getLevel() == null || !shouldRenderOffScreen(be)) return;
         boolean bodyVisible=ClientRenderVisibility.visible(bodyBounds(be));
         boolean active=be.activeUntil()>be.getLevel().getGameTime();
+        boolean optical = be.opticalBeamVisible();
+        if (BeamTrace.ENABLED && be.kind() == LaserKind.EMITTER && !optical)
+            BeamTrace.record("inactive", be.getLevel().getGameTime(), be.getBlockPos(), be.lastPower(), be.activeUntil(), 0);
         if(!bodyVisible) {
-            if(!active)return;
+            if(!active && !optical)return;
             boolean beamVisible=false;int checked=0;
             for(var segment:be.segments()) {
                 if(++checked>MAX_SEGMENTS)break;
@@ -129,19 +149,20 @@ public final class LaserRenderer implements BlockEntityRenderer<LaserMachineBloc
             flightClock.beginFrame(time,be.segments().stream().limit(MAX_SEGMENTS).filter(s->s.particle()&&s.particleCount()>0)
                     .mapToLong(LaserSegment::launchTick).toArray());
         }
-        if (!active) return;
-        if(be.kind()==LaserKind.BURST&&be.lastPower()>0&&bodyVisible){
+        if (!active && !optical) return;
+        if(active&&be.kind()==LaserKind.BURST&&be.lastPower()>0&&bodyVisible){
             var b=basis(be);LaserEnergyEffects.burst(matrix,vertices,center,b.right,b.up,b.forward,time,be.getBlockPos().asLong());
         }
-        var energySprite=Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ModContent.id("block/laser_energy_flow"));
-        var energyVertices=buffers.getBuffer(RenderType.beaconBeam(InventoryMenu.BLOCK_ATLAS,true));
+        List<LaserSegment> rays = optical ? new java.util.ArrayList<>() : List.of();
         int count = 0;
         for (LaserSegment segment : be.segments()) {
             if (++count > MAX_SEGMENTS) break;
             if (!valid(segment)) continue;
             if (!ClientRenderVisibility.visible(segment.bounds())) continue;
-            Vec3 start = segment.start().subtract(origin), end = segment.end().subtract(origin);
-            if (segment.particle()) {
+            if (!segment.particle()) {
+                if (optical) rays.add(segment);
+            } else if (active) {
+                Vec3 start = segment.start().subtract(origin), end = segment.end().subtract(origin);
                 int dots = flightClock==null?ParticleFlightVisuals.visibleCount(segment.particleCount(),segment.launchTick(),time)
                         :flightClock.visibleCount(segment.particleCount(),segment.launchTick(),time);
                 double t = ParticleFlightVisuals.progress(segment.launchTick(),time);
@@ -153,11 +174,25 @@ public final class LaserRenderer implements BlockEntityRenderer<LaserMachineBloc
                     Vec3 point = start.lerp(end, t).add(normal.scale(spread*Math.cos(angle))).add(tangent.scale(spread*Math.sin(angle)));
                     spark(matrix,vertices,point,.035,1,.85f,.96f,.92f);
                 }
-            } else {
-                double startRadius = segment.startRadius(), endRadius = segment.endRadius();
-                LaserEnergyEffects.beam(poses.last(),energyVertices,energySprite,start,end,startRadius,endRadius,.38f);
-                LaserEnergyEffects.beam(poses.last(),energyVertices,energySprite,start,end,startRadius*.375,endRadius*.375,.9f);
             }
+        }
+        // Finish each consumer before requesting the next one, including under shader wrappers.
+        if (!rays.isEmpty()) {
+            drawRays(poses, buffers, rays, origin, true);
+            drawRays(poses, buffers, rays, origin, false);
+        }
+        if (BeamTrace.ENABLED && optical)
+            BeamTrace.record(active ? "draw" : "grace", be.getLevel().getGameTime(), be.getBlockPos(),
+                    be.lastPower(), be.activeUntil(), rays.size());
+    }
+
+    private static void drawRays(PoseStack poses, MultiBufferSource buffers, List<LaserSegment> rays, Vec3 origin, boolean core) {
+        var sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(ModContent.id(core ? "block/workstation_shell_atlas" : "block/laser_energy_flow"));
+        var consumer = buffers.getBuffer(RenderType.beaconBeam(InventoryMenu.BLOCK_ATLAS, !core));
+        for (var segment : rays) {
+            LaserEnergyEffects.opticalBeam(poses.last(), consumer, sprite, segment.start().subtract(origin),
+                    segment.end().subtract(origin), segment.startRadius(), segment.endRadius(), core);
         }
     }
 
@@ -221,7 +256,7 @@ public final class LaserRenderer implements BlockEntityRenderer<LaserMachineBloc
         }
         if(be.kind()==LaserKind.RECEIVER) {
             // Keep the established fixed translucent buffer; never flush it while opaque atlas geometry is queued.
-            var glass=buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
+            var glass=buffers.getBuffer(RenderType.entityNoOutline(InventoryMenu.BLOCK_ATLAS));
             prepared.panes.draw(poses.last(),glass,glass,sprite,faceLight);
             if(be.receiverPedestalLayout()) {
                 var screen=Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ModContent.id("block/simulation_controller_ecg"));

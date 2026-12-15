@@ -21,27 +21,23 @@ import org.joml.Matrix4f;
 /** Strictly bounded cosmetic surfaces; no world particles, damage or resource mutations. */
 final class LaserEnergyEffects {
     private LaserEnergyEffects(){}
-    /** A clear, steady pink optical tube, with no scrolling energy pattern or opaque core. */
-    static void pinkBeam(PoseStack.Pose pose,VertexConsumer vertices,TextureAtlasSprite atlas,Vec3 start,Vec3 end) {
-        Vec3 direction=end.subtract(start).normalize();
-        Vec3 normal=direction.cross(Math.abs(direction.y)<.9?new Vec3(0,1,0):new Vec3(1,0,0)).normalize();
-        Vec3 tangent=direction.cross(normal).normalize();
-        for(int side=0;side<12;side++) {
-            double a=side*Math.PI/6,b=(side+1)*Math.PI/6;
-            Vec3 u=normal.scale(Math.cos(a)).add(tangent.scale(Math.sin(a)));
-            Vec3 w=normal.scale(Math.cos(b)).add(tangent.scale(Math.sin(b)));
-            var points=new Vec3[]{start.add(u.scale(.055)),end.add(u.scale(.035)),
-                    end.add(w.scale(.035)),start.add(w.scale(.055))};
-            for(int reverse=0;reverse<2;reverse++)for(int corner=0;corner<4;corner++) {
-                var point=points[reverse==0?corner:3-corner];
-                vertices.addVertex(pose.pose(),(float)point.x,(float)point.y,(float)point.z)
-                        .setColor(1f,.43f,.72f,.38f)
-                        .setUv(atlas.getU(40/128f),atlas.getV(88/128f))
-                        .setLight(LightTexture.FULL_BRIGHT).setNormal(pose,(float)u.x,(float)u.y,(float)u.z);
-            }
-        }
+    static void pinkBeam(PoseStack.Pose pose, VertexConsumer vertices, TextureAtlasSprite atlas, Vec3 start, Vec3 end) {
+        tube(pose, vertices, atlas, start, end, .055, .035, .43f, .72f, .38f, false);
     }
-    static void beam(PoseStack.Pose pose,VertexConsumer v,TextureAtlasSprite sprite,Vec3 start,Vec3 end,double r0,double r1,float alpha){
+
+    static void opticalBeam(PoseStack.Pose pose, VertexConsumer vertices, TextureAtlasSprite sprite,
+                            Vec3 start, Vec3 end, double r0, double r1, boolean core) {
+        if (core) tube(pose, vertices, sprite, start, end, r0 * .375, r1 * .375, .81f, .94f, 1f, false);
+        else tube(pose, vertices, sprite, start, end, r0, r1, 1f, 1f, .18f, true);
+    }
+
+    private static void tube(PoseStack.Pose pose, VertexConsumer v, TextureAtlasSprite sprite, Vec3 start, Vec3 end,
+                             double r0, double r1, float green, float blue, float alpha, boolean flow) {
+        // Static rays sample the centre of a white texel. Only the outer tube uses animated UVs.
+        float u0 = sprite.getU(flow ? .5f / 32 : 40.5f / 128);
+        float v0 = sprite.getV(flow ? .5f / 32 : 88.5f / 128);
+        float u1 = flow ? sprite.getU(31.5f / 32) : u0;
+        float v1 = flow ? sprite.getV(31.5f / 32) : v0;
         Vec3 direction=end.subtract(start).normalize();
         Vec3 normal=direction.cross(Math.abs(direction.y)<.9?new Vec3(0,1,0):new Vec3(1,0,0)).normalize();
         Vec3 tangent=direction.cross(normal).normalize();
@@ -51,8 +47,8 @@ final class LaserEnergyEffects {
             Vec3[] points={start.add(u.scale(r0)),end.add(u.scale(r1)),end.add(w.scale(r1)),start.add(w.scale(r0))};
             for(int reverse=0;reverse<2;reverse++)for(int corner=0;corner<4;corner++){
                 int j=reverse==0?corner:3-corner;var p=points[j];
-                v.addVertex(pose.pose(),(float)p.x,(float)p.y,(float)p.z).setColor(1f,1f,1f,alpha)
-                        .setUv(sprite.getU(j==0||j==3?0:1),sprite.getV(j<2?0:1))
+                v.addVertex(pose.pose(),(float)p.x,(float)p.y,(float)p.z).setColor(1f,green,blue,alpha)
+                        .setUv(j==0||j==3 ? u0 : u1, j<2 ? v0 : v1)
                         .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(pose,(float)u.x,(float)u.y,(float)u.z);
             }
         }

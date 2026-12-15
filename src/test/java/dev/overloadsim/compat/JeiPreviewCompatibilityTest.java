@@ -20,6 +20,15 @@ class JeiPreviewCompatibilityTest {
         assertTrue(JeiPreviewCompatibility.modernLayoutPatch(probe));
         assertTrue(JeiPreviewCompatibility.scenePatch(probe));
     }
+    @Test void modernUpstreamsKeepTheirOwnLayoutWithoutLdlib() throws Exception {
+        for (String version : new String[]{"2.1.2", "2.1.3", "2.1.4-beta3", "2.1.5"}) {
+            var probe = probe("ae2lt-" + version + ".jar", "jei-1.21.1-neoforge-19.76.1.484.jar");
+            assertTrue(JeiPreviewCompatibility.categoryPatch(probe), version);
+            assertTrue(probe.test(JeiPreviewCompatibility.LOGIC, JeiPreviewCompatibility.MODERN_LAYOUT));
+            assertFalse(JeiPreviewCompatibility.modernLayoutPatch(probe), version);
+            assertFalse(JeiPreviewCompatibility.scenePatch(probe), version);
+        }
+    }
     @Test void retainsUpstreamsOldHookForBeta4AndOldJei() throws Exception {
         var probe = probe("ae2lt-2.1.2-beta4.jar", "jei-1.21.1-neoforge-19.44.0.403.jar", LDLIB);
         assertTrue(JeiPreviewCompatibility.categoryPatch(probe));
@@ -50,7 +59,8 @@ class JeiPreviewCompatibilityTest {
             try (var zip = new ZipFile(Path.of("libs", jar).toFile())) {
                 for (String owner : new String[]{JeiPreviewCompatibility.CATEGORY,
                         JeiPreviewCompatibility.PREVIEW, JeiPreviewCompatibility.LOGIC,
-                        JeiPreviewCompatibility.SCENE, JeiPreviewCompatibility.SCENE_RENDERER}) {
+                        JeiPreviewCompatibility.SCENE, JeiPreviewCompatibility.SCENE_RENDERER,
+                        JeiPreviewCompatibility.UPSTREAM_LAYOUT}) {
                     var entry = zip.getEntry(owner.replace('.', '/') + ".class");
                     if (entry == null) continue;
                     var node = new ClassNode();

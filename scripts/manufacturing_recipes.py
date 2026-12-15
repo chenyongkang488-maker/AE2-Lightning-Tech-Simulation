@@ -11,6 +11,7 @@ M = 'minecraft:'
 BOOK = {'type': S+'enchanted_book', 'enchantment': M+'silk_touch', 'min_level': 1}
 # Result, FE, lightning amount, tier, counted ingredients. Each operation yields one item.
 RECIPES = [
+    ('laser_resonance_chamber',4_000_000,512,E,[(S+'high_energy_workstation',1),(S+'laser_deflector_matrix',8),(S+'laser_focus_matrix',4),(S+'transcendent_crystal',16)]),
     ('blank_simulation_crystal',200_000,32,H,[(A+'electro_chime_crystal',1),(A+'overload_crystal',16),(M+'amethyst_shard',16)]),
     ('overload_simulation_chamber',600_000,128,H,[(A+'overload_machine_frame',1),(A+'overload_processor',16),(A+'overload_alloy_plate',16),(A+'ultimate_overload_core',4)]),
     ('resonance_coil',400_000,64,E,[(A+'lightning_collector',1),(M+'lightning_rod',1),(A+'ultimate_overload_core',4),(A+'overload_alloy_plate',32),(A+'overload_processor',4),(A+'overload_crystal',4)]),

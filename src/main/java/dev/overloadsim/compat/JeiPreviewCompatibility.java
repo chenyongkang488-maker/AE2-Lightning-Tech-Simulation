@@ -11,6 +11,9 @@ public final class JeiPreviewCompatibility {
     public static final String SCENE_RENDERER = "com.lowdragmc.lowdraglib2.client.scene.WorldSceneRenderer";
     public static final String MODERN_LAYOUT = "getVisibleRecipeLayoutsWithButtons(Lmezz/jei/common/util/ImmutableSize2i;Lnet/minecraft/world/inventory/AbstractContainerMenu;Lmezz/jei/gui/bookmarks/BookmarkList;Lmezz/jei/gui/recipes/RecipesGui;)Ljava/util/List;";
 
+    public static final String UPSTREAM_LAYOUT = "com.moakiee.ae2lt.mixin.recipeviewer.jei.JeiMultiblockLayoutMixin";
+    private static final String UPSTREAM_MODERN = "ae2lt$fitMultiblockPreviewModern(Lmezz/jei/common/util/ImmutableSize2i;Lnet/minecraft/world/inventory/AbstractContainerMenu;Lmezz/jei/gui/bookmarks/BookmarkList;Lmezz/jei/gui/recipes/RecipesGui;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V";
+
     private JeiPreviewCompatibility() {}
 
     public static boolean categoryPatch(BiPredicate<String, String> hasMethod) {
@@ -20,7 +23,10 @@ public final class JeiPreviewCompatibility {
     }
 
     public static boolean modernLayoutPatch(BiPredicate<String, String> hasMethod) {
-        return categoryPatch(hasMethod) && hasMethod.test(LOGIC, MODERN_LAYOUT);
+        // Stable 2.1.2+ already updates the JEI layout cache. The short-window
+        // height and detail scrolling fixes are still needed independently.
+        return categoryPatch(hasMethod) && hasMethod.test(LOGIC, MODERN_LAYOUT)
+                && !hasMethod.test(UPSTREAM_LAYOUT, UPSTREAM_MODERN);
     }
 
     public static boolean scenePatch(BiPredicate<String, String> hasMethod) {

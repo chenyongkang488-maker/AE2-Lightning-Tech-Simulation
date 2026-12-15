@@ -1,0 +1,96 @@
+{
+  "version": "0.2.3-alpha.2",
+  "artifacts": [
+    {
+      "file": "lightning-tech-simulation-0.2.3-alpha.2.jar",
+      "checked_entries": 655,
+      "bytes": 2252635,
+      "sha256": "51134372d61fbd56fd37b06aaa80aa18920b5309f7dbe5a01f6f488c2f671720"
+    },
+    {
+      "file": "lightning-tech-simulation-0.2.3-alpha.2-sources.jar",
+      "checked_entries": 328,
+      "bytes": 1069057,
+      "sha256": "ea93eb21889af4ad7c38e37891768a70c69bfb3868e014f4551e23adcb769d99"
+    }
+  ],
+  "date": "2026-12-12",
+  "base": "0.2.3-alpha.1",
+  "resonance_source": "0.2.3-alpha.1 with dedicated construction parts and pink-purple artwork",
+  "environment": {
+    "java": "21.0.12.1+1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.252",
+    "gradle": "8.8"
+  },
+  "window": "not_run",
+  "lighting_offline": "PASS: 284 segments, 2016 frames. Four orientations, six sides, disabled, closed, paused and running. Apertures and controller clear.",
+  "reproduction": {
+    "files_checked": 74,
+    "changed_after_regeneration": 0
+  },
+  "preview": "art/resonance-art/alpha2-preview.png",
+  "verified_dependency_pins": 15,
+  "sulfur_fixture_sha256": "7de4018f8475874347bd8dc5b7551cad80c31446de8daae7c86aee5480f9c80a",
+  "junit": {
+    "tests": 165,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gametest": {
+    "current-sulfur": {
+      "required_passed": 612,
+      "options": "-PjeiTests -PmekTests -PsulfurTests",
+      "log_sha256": "860970d52ea00da6ee6a6e306528c6be9c2103106afb47b06bf10d32b93d1297"
+    },
+    "current-mek": {
+      "required_passed": 612,
+      "options": "-PjeiTests -PmekTests",
+      "log_sha256": "875ef050fe42aef70bab8f78f486aaf28812ab375e1cd857ceade5d134757041"
+    },
+    "beta2": {
+      "required_passed": 612,
+      "options": "-PjeiTests '-PjeiRuntimeVersion=19.44.0.403' '-Pae2ltRuntimeVersion=2.1.2-beta2' '-PthunderboltRuntimeVersion=2.0.3-beta2'",
+      "log_sha256": "7531a1b1023a291affb14d21da7961eac22c5a36ee25511d36670660c0ec23e3"
+    },
+    "legacy": {
+      "required_passed": 612,
+      "options": "-PjeiTests '-PjeiRuntimeVersion=19.44.0.403' '-Pae2RuntimeVersion=19.2.17' '-Pae2ltRuntimeVersion=2.1.0' '-PthunderboltRuntimeVersion=2.0.0'",
+      "log_sha256": "5afb402a6ecb31afb8705ca13804a8713d87ce8b0e36c862cce7f314d1b6f2b6"
+    },
+    "bare": {
+      "required_passed": 612,
+      "options": "",
+      "log_sha256": "657533ef2bc82b0d367b9dfc0b1f5029847b2114f4aafe849fa0bad57b6571dd"
+    }
+  },
+  "resource_checks": [
+    "verify-laser-manufacturing",
+    "verify-laser-resources",
+    "verify-multiblock-resources",
+    "verify-output-interface",
+    "verify-resonance-art",
+    "verify-resonance-resources",
+    "verify-transcendent-crystal",
+    "verify-workstation-resources"
+  ],
+  "art": {
+    "passed": true,
+    "shell_boxes": 45,
+    "shell_quads": 270,
+    "glass_quads": 24,
+    "triangles": 588,
+    "six_aperture_tunnels": "clear",
+    "editor_runtime_parity": "exact"
+  },
+  "release_compatibility": {
+    "prior_paths_retained": 1035,
+    "prior_public_classes_and_public_protected_descriptors_outside_gametest": 3380,
+    "missing": 0
+  },
+  "diagnostics": [
+    "Upstream AE2LT overloaded_power_supply loot and assembler/overload_processor errors also observed on prior builds",
+    "Negative save fixtures intentionally reference missing items"
+  ]
+}

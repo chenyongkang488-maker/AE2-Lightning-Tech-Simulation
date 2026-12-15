@@ -16,16 +16,24 @@ public final class ReceiverShellClientEvents {
         if (event.getLevel() instanceof Level level && level.isClientSide) {
             ReceiverShellVisuals.unloadChunk(level, event.getChunk().getPos().x, event.getChunk().getPos().z);
             WorkstationShellVisuals.unloadChunk(level, event.getChunk().getPos().x, event.getChunk().getPos().z);
+            dev.overloadsim.resonance.ResonanceShellVisuals.unloadChunk(level, event.getChunk().getPos().x, event.getChunk().getPos().z);
         }
     }
     @SubscribeEvent public static void loaded(ChunkEvent.Load event) {
         if (event.getLevel() instanceof Level level && level.isClientSide) {
             ReceiverShellVisuals.loadedChunk(level);
             WorkstationShellVisuals.loadedChunk(level);
+            dev.overloadsim.resonance.ResonanceShellVisuals.loadedChunk(level);
         }
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+        // Covers both GUI saves and file watcher reloads, without touching the world on the watcher thread.
+        ReceiverShellVisuals.setRenderRings(dev.overloadsim.config.ClientVisualSettings.renderFormedRingMatrices(), host -> {
+            var dispatcher = net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher();
+            if (dispatcher.getRenderer(host) instanceof LaserRenderer renderer) renderer.invalidateRing(host);
+        });
         ReceiverShellVisuals.refreshPending();
         WorkstationShellVisuals.refreshPending();
+        dev.overloadsim.resonance.ResonanceShellVisuals.refreshPending();
     }
 }

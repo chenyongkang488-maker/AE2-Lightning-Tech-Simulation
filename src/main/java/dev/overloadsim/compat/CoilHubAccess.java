@@ -9,6 +9,11 @@ import net.minecraft.world.item.ItemStack;
 
 public final class CoilHubAccess {
     private CoilHubAccess(){}
+    /** Added to menus only when AE2LT exposes its equipment-target query. */
+    public interface EquipmentMenu { boolean isEntityEquipment(); }
+    public static boolean isPersonal(DeviceHubMenu menu) {
+        return !(menu instanceof EquipmentMenu target) || !target.isEntityEquipment();
+    }
     public interface Configuration {boolean overloadSim$configure(ServerPlayer player,int action,int value);}
     public static ItemStack weapon(Player player){
         for(var s:List.of(player.getMainHandItem(),player.getOffhandItem()))if(CoilModules.isCoil(s)||s.getItem() instanceof ElectromagneticRailgunItem)return s;

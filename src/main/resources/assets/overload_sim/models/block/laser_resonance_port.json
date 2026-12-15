@@ -1,0 +1,1511 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "all": "overload_sim:block/laser_resonance_port",
+    "particle": "overload_sim:block/laser_resonance_port"
+  },
+  "elements": [
+    {
+      "name": "corner 0 0 0",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        2,
+        2,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "corner 0 0 14",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        2,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "corner 0 14 0",
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        2,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "corner 0 14 14",
+      "from": [
+        0,
+        14,
+        14
+      ],
+      "to": [
+        2,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "corner 14 0 0",
+      "from": [
+        14,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "corner 14 0 14",
+      "from": [
+        14,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "corner 14 14 0",
+      "from": [
+        14,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "corner 14 14 14",
+      "from": [
+        14,
+        14,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 0 0 0",
+      "from": [
+        2,
+        0,
+        0
+      ],
+      "to": [
+        14,
+        2,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 0 0 14",
+      "from": [
+        2,
+        0,
+        14
+      ],
+      "to": [
+        14,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 0 14 0",
+      "from": [
+        2,
+        14,
+        0
+      ],
+      "to": [
+        14,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 0 14 14",
+      "from": [
+        2,
+        14,
+        14
+      ],
+      "to": [
+        14,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 1 0 0",
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 1 0 14",
+      "from": [
+        0,
+        2,
+        14
+      ],
+      "to": [
+        2,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 1 14 0",
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 1 14 14",
+      "from": [
+        14,
+        2,
+        14
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "open input rail 2 0 0",
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        2,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "open input rail 2 0 14",
+      "from": [
+        0,
+        14,
+        2
+      ],
+      "to": [
+        2,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "open input rail 2 14 0",
+      "from": [
+        14,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "open input rail 2 14 14",
+      "from": [
+        14,
+        14,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

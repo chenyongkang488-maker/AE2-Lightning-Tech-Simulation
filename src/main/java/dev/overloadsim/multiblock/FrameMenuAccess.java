@@ -39,15 +39,19 @@ public final class FrameMenuAccess {
         }
         if (level.isClientSide) {
             var state = level.getBlockState(pos);
-            boolean known = state.is(LaserContent.FRAME.get())
+            boolean known = state.is(LaserContent.FRAME.get()) || state.is(dev.overloadsim.resonance.ResonanceContent.FRAME.get())
                     && dev.overloadsim.laser.ReceiverShellVisuals.hidden(level,pos)
                     || state.is(MultiblockContent.FRAME.get()) && state.getValue(SimulationPartBlock.FORMED)
                     && SimulationShellVisuals.lookup(level,pos) != null
-                    || dev.overloadsim.workstation.WorkstationMenuAnchors.owner(level,pos) != null;
+                    || dev.overloadsim.workstation.WorkstationMenuAnchors.owner(level,pos) != null
+                    || dev.overloadsim.resonance.ResonanceMenuAnchors.owner(level,pos) != null;
             // A PASS would also send the held item's use packet, e.g. placing bucket contents.
             return known ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
         if (!(player instanceof ServerPlayer)) return InteractionResult.PASS;
+        var resonance=dev.overloadsim.resonance.ResonanceStructureIndex.owner(level,pos);
+        if(resonance!=null&&resonance.portSlot(pos)>=0)return dev.overloadsim.resonance.ResonancePortAccess.use(level,pos,player,net.minecraft.world.InteractionHand.MAIN_HAND);
+        if(resonance!=null){dev.overloadsim.resonance.ResonanceMenuAccess.open(resonance,pos,player);return InteractionResult.CONSUME;}
         var workstation = dev.overloadsim.workstation.WorkstationStructureIndex.owner(level,pos);
         if (workstation != null) {
             dev.overloadsim.workstation.WorkstationMenuAccess.open(workstation,pos,player);

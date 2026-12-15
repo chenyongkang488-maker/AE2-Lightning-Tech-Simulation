@@ -78,6 +78,7 @@ public final class StructurePreviewCatalog {
             layouts.add(new Layout(ModContent.id(kind.id()),LaserContent.machine(kind),kind,laserCells(kind,Direction.NORTH)));
         layouts.add(new Layout(ModContent.id("high_energy_workstation"),WorkstationContent.CONTROLLER.get(),null,
                 WorkstationStructure.template(BlockPos.ZERO,Direction.NORTH)));
+        layouts.add(new Layout(ModContent.id("laser_resonance_chamber"),dev.overloadsim.resonance.ResonanceContent.CONTROLLER.get(),null,dev.overloadsim.resonance.ResonanceStructure.template(BlockPos.ZERO,Direction.NORTH)));
         return List.copyOf(layouts);
     }
     private static Map<BlockPos,BlockState> laserCells(LaserKind kind,Direction facing){

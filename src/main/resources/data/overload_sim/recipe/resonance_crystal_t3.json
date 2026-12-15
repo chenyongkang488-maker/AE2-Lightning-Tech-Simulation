@@ -1,0 +1,36 @@
+{
+  "type": "overload_sim:laser_resonance",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "overload_sim:resonance_crystal_t2"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "ae2lt:overload_singularity"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:nether_star"
+      },
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "overload_sim:resonance_crystal_t3",
+      "count": 1
+    }
+  ],
+  "axis_ratios": [
+    1,
+    2,
+    4
+  ],
+  "base_power": "16GFE",
+  "duration_ticks": 1200
+}

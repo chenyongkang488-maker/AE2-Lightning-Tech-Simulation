@@ -5,9 +5,6 @@ navigation:
   parent: overload_sim:overload-simulation.md
 item_ids:
   - overload_sim:high_energy_workstation
-  - overload_sim:laser_frame
-  - overload_sim:laser_glass
-  - overload_sim:laser_optical_port
 ---
 
 # High Energy Workstation
@@ -19,6 +16,8 @@ Its dedicated recipe converts 256 Overload Crystals into 4 [Transcendent Crystal
 Manufacture the controller in a Lightning Assembly Chamber using 64 Overload Processing Factories, 16 Lightning Collapse Matrices and 64 Overload Processors, costing 256 EHV and 2,000,000 FE.
 
 ## Construction and laser input
+
+See [Laser and particles](laser-particle.md) for the shared frames, glass and optical ports.
 
 Build a 7×7×7 enclosure with one controller, one laser optical port, 141 laser frames and 75 laser glass blocks. Using local coordinates x=right, y=up and z=inward, each from 0 to 6, place the controller at (3,0,0), facing outward, and the optical port at (3,3,6). Fill the roof, floor and back wall with frames, apart from those two positions. Each of the other three walls has a 5×5 glass area inside its frame border. Keep the 5×5×5 interior empty.
 
@@ -60,3 +59,6 @@ This format permits up to nine counted inputs and one item result. Optional `inp
 Selection first favors the largest executable parallel count, then higher `priority`, more input kinds and greater total item demand, then recipe ID. Override `data/overload_sim/recipe/transcendent_crystal.json` to change the dedicated crystal recipe. Reload data packs with `/reload`.
 
 Java integrations can call `WorkstationRecipes.registerSource(id, source)` during common setup; the source returns current executable `Entry(id, recipe)` objects from the final RecipeManager. Preserve their ingredient predicates and components. Call `WorkstationRecipes.invalidate()` after changing a custom source. Buffer counts are available through `WorkstationBuffer.count(slot)`; normal extraction returns legal item stacks. The full reference is `docs/workstation-api.md`.
+
+
+The [Laser Resonance Chamber](laser-resonance.md) adds independent multi-beam recipes for three tiers of particle consumables.

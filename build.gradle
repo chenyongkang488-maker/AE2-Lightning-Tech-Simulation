@@ -20,30 +20,38 @@ sourceSets {
     }
 }
 repositories { mavenCentral() }
+def testDir = file(providers.gradleProperty('gameTestDirectory').getOrElse('run-gametest'))
 neoForge {
     version = providers.gradleProperty('neoForgeVersion').getOrElse('21.1.252')
     runs {
         client { client(); gameDirectory = file('run-client'); if (project.hasProperty('uiReviewWorld')) { programArguments.addAll('--quickPlaySingleplayer', project.property('uiReviewWorld').toString()) } }
         server { server(); programArgument '--nogui'; gameDirectory = file('run-server') }
-        gameTestServer { type = 'gameTestServer'; gameDirectory = file(providers.gradleProperty('gameTestDirectory').getOrElse('run-gametest')); systemProperty 'neoforge.enabledGameTestNamespaces', 'overload_sim' }
+        gameTestServer { type = 'gameTestServer'; gameDirectory = testDir; systemProperty 'neoforge.enabledGameTestNamespaces', 'overload_sim' }
     }
     mods { overload_sim { sourceSet sourceSets.main; sourceSet sourceSets.modernApi; sourceSet sourceSets.jeiCompat; if (gradle.startParameter.taskNames.any { it.tokenize(':').last() == 'runGameTestServer' }) sourceSet sourceSets.compatibilityFixtures } }
 }
+def upstreamVersion = providers.gradleProperty('ae2ltRuntimeVersion').getOrElse('2.1.5')
+def jeiVersion = providers.gradleProperty('jeiRuntimeVersion').getOrElse('19.76.1.484')
 dependencies {
     compileOnly files('libs/jei-1.21.1-neoforge-19.44.0.403.jar')
-    if(project.hasProperty('jeiTests')) runtimeOnly files("libs/jei-1.21.1-neoforge-${providers.gradleProperty('jeiRuntimeVersion').getOrElse('19.64.0.455')}.jar")
+    if(project.hasProperty('jeiTests')) {
+        runtimeOnly files("libs/jei-1.21.1-neoforge-${jeiVersion}.jar")
+        if (jeiVersion == '19.76.1.484') runtimeOnly files('libs/mezz_config-1.21.1-neoforge-0.7.4-standalone.jar')
+    }
     compileOnly files('libs/Mekanism-1.21.1-10.7.19.85.jar')
     if(project.hasProperty('mekTests')) runtimeOnly files('libs/Mekanism-1.21.1-10.7.19.85.jar')
     if(project.hasProperty('sulfurTests')) runtimeOnly files('libs/alltheores-3.2.0_neoforge_1.21.1.jar')
-    if(project.hasProperty('cropTests')) runtimeOnly files('libs/MysticalAgriculture-1.21.1-8.0.28.jar', 'libs/Cucumber-1.21.1-8.0.16.jar')
-    if(project.hasProperty('fluxTests')) runtimeOnly files('libs/AppliedFlux-2.1.6.jar', 'libs/Glodium-2.2.jar')
-    implementation files('libs/guideme-21.1.19.jar')
+    if(project.hasProperty('cropTests')) runtimeOnly files('libs/MysticalAgriculture-1.21.1-8.0.30.jar', 'libs/Cucumber-1.21.1-8.0.16.jar')
+    if(project.hasProperty('fluxTests')) runtimeOnly files('libs/AppliedFlux-1.21-2.2.0-neoforge.jar', 'libs/Glodium-1.21-2.2-neoforge.jar')
+    compileOnly files('libs/guideme-21.1.19.jar')
+    runtimeOnly files("libs/guideme-${providers.gradleProperty('guideRuntimeVersion').getOrElse('21.1.22')}.jar")
+    testImplementation files('libs/guideme-21.1.19.jar')
     // Keep one binary compiled against the oldest supported API while testing newer runtimes.
     compileOnly files('libs/appliedenergistics2-19.2.17.jar', 'libs/ae2lt-2.1.0.jar', 'libs/thunderbolt-2.0.0.jar')
-    runtimeOnly files("libs/appliedenergistics2-${providers.gradleProperty('ae2RuntimeVersion').getOrElse('19.2.18')}.jar",
-            "libs/ae2lt-${providers.gradleProperty('ae2ltRuntimeVersion').getOrElse('2.1.2-beta4')}.jar",
-            "libs/thunderbolt-${providers.gradleProperty('thunderboltRuntimeVersion').getOrElse('2.0.3-beta3')}.jar")
-    if(providers.gradleProperty('ae2ltRuntimeVersion').getOrElse('2.1.2-beta4') == '2.1.2-beta4')
+    runtimeOnly files("libs/appliedenergistics2-${providers.gradleProperty('ae2RuntimeVersion').getOrElse('19.2.20')}.jar",
+            "libs/ae2lt-${upstreamVersion}.jar",
+            "libs/thunderbolt-${providers.gradleProperty('thunderboltRuntimeVersion').getOrElse('2.0.4')}.jar")
+    if(upstreamVersion == '2.1.2-beta4')
         runtimeOnly files('libs/ldlib2-neoforge-1.21.1-2.2.42-all.jar')
     testImplementation files('libs/appliedenergistics2-19.2.17.jar', 'libs/ae2lt-2.1.0.jar', 'libs/thunderbolt-2.0.0.jar')
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
@@ -88,3 +96,26 @@ tasks.register('verifyReleaseVersion') {
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.withType(Jar).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
+
+// A NeoForge pre-load failure can return zero before the GameTest server starts.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    def serverLog = new File(testDir, 'logs/latest.log')
+    def startedAt = 0L
+    doFirst {
+        startedAt = System.currentTimeMillis()
+    }
+    doLast {
+        if (!serverLog.isFile() || serverLog.lastModified() < startedAt) {
+            throw new GradleException("Missing or stale GameTest log: ${serverLog}")
+        }
+        def log = serverLog.getText('UTF-8')
+        def running = log =~ /(?m): (\d+) tests are now running/
+        def passed = log =~ /(?m): All (\d+) required tests passed/
+        if (!running.find() || !passed.find() || running.group(1) != passed.group(1)
+                || passed.group(1).toInteger() < 613 || log.contains('Failed to start the minecraft server')
+                || log.contains('Game test server crashed')) {
+            throw new GradleException("Incomplete GameTest run. Check ${serverLog} for startup errors or failed tests.")
+        }
+        logger.lifecycle("Verified ${passed.group(1)} required GameTests in ${serverLog}")
+    }
+}

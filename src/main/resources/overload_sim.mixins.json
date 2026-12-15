@@ -16,6 +16,7 @@
     "LaserBlockChangeMixin",
     "CoilAEWrenchMixin",
     "CoilHubHostMixin",
+    "EquipmentMenuMixin",
     "CoilHubMenuMixin",
     "CoilHubStatusMixin",
     "TeslaCoilInventoryMixin",
@@ -33,6 +34,7 @@
     "OutputConnectorRendererMixin",
     "CoilHubScreenMixin",
     "CoilMouseScrollMixin",
+    "MachineRecipeBookMixin",
     "SimulationModListScreenMixin"
   ]
 }

@@ -24,7 +24,41 @@ public final class ReceiverShellVisuals {
         boolean pending;
         World(Level level) { this.level = new WeakReference<>(level); }
     }
+    // Section workers read this flag while classifying off-screen renderers.
+    private static volatile boolean renderRings = true;
     private ReceiverShellVisuals() {}
+
+    public static boolean renderModel(LaserKind kind) {
+        return renderRings || !kind.isRingMatrix();
+    }
+
+    /** Client thread only. The same controller must be discoverable when the user switches back. */
+    public static void setRenderRings(boolean enabled, java.util.function.Consumer<LaserMachineBlockEntity> invalidate) {
+        if (renderRings == enabled) return;
+        renderRings = enabled;
+        ArrayList<World> worlds;
+        synchronized (WORLDS) { worlds = new ArrayList<>(WORLDS.values()); }
+        for (var world : worlds) {
+            var level = world.level.get();
+            if (level == null) continue;
+            var rings = new ArrayList<LaserMachineBlockEntity>();
+            synchronized (world) {
+                for (var reference : world.controllers.values()) {
+                    var host = reference.get();
+                    if (host != null && !host.isRemoved() && host.kind().isRingMatrix()) rings.add(host);
+                }
+            }
+            for (var host : rings) {
+                var owner = host.getBlockPos();
+                if (!chunkLoaded(level, owner) || level.getBlockEntity(owner) != host) continue;
+                invalidate.accept(host);
+                host.publishReceiverVisuals();
+                // The controller section may differ from every hidden frame section.
+                var state = host.getBlockState();
+                level.sendBlockUpdated(owner, state, state, 8);
+            }
+        }
+    }
 
     public static void publish(LaserMachineBlockEntity controller, Object token) {
         var level = controller.getLevel();
@@ -35,7 +69,16 @@ public final class ReceiverShellVisuals {
             return;
         }
         var world = world(level);
-        synchronized (world) { world.controllers.put(owner, new WeakReference<>(controller)); }
+        synchronized (world) {
+            var ref = world.controllers.get(owner);
+            if (ref == null || ref.get() != controller)
+                world.controllers.put(owner, new WeakReference<>(controller));
+        }
+        if (!renderModel(controller.kind())) {
+            if (world.registry.owns(token, owner.getX(), owner.getY(), owner.getZ()))
+                refresh(level, world.registry.remove(token, owner.getX(), owner.getY(), owner.getZ()));
+            return;
+        }
         var cells = new HashSet<ReceiverShellRegistry.Point>();
         var template = controller.structureTemplate();
         if (controller.formed() && shellChunksLoaded(level, owner, template)) {

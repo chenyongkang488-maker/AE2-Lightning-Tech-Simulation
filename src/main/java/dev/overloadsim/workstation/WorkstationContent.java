@@ -33,6 +33,7 @@ public final class WorkstationContent {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.TagsUpdatedEvent event)->WorkstationRecipes.invalidate());
         var receiverTarget=new LaserExtensions.LaserTarget(){
             @Override public boolean accept(LaserExtensions.TargetContext context){
+
                 var host=WorkstationStructureIndex.owner(context.level(),context.position());
                 if(host==null||!context.position().equals(host.receiver()))return false;
                 return context.source()==null||context.sourceIdentity()==null?host.receiveLaser(context.incoming(),context.energy(),context.batchTick())
@@ -43,6 +44,18 @@ public final class WorkstationContent {
         };
         // Only the validated workstation's exact shared optical port accepts this target.
         LaserExtensions.registerTarget(ModContent.id("laser_optical_port"),receiverTarget);
+        LaserExtensions.registerTarget(ModContent.id("laser_resonance_port"),new LaserExtensions.LaserTarget(){
+            private boolean deliver(LaserExtensions.TargetContext c,boolean refresh){
+                var host=dev.overloadsim.resonance.ResonanceStructureIndex.owner(c.level(),c.position());
+                return host!=null&&host.receiveLaserAt(c.position(),c.incoming(),c.energy(),c.batchTick(),c.source(),c.sourceIdentity(),refresh);
+            }
+            @Override public boolean accept(LaserExtensions.TargetContext c){return deliver(c,false);}
+            @Override public void refreshLease(LaserExtensions.TargetContext c){deliver(c,true);}
+            @Override public void deactivate(LaserExtensions.TargetContext c){
+                var host=dev.overloadsim.resonance.ResonanceStructureIndex.owner(c.level(),c.position());
+                if(host!=null)host.releaseLaserAt(c.position(),c.source(),c.sourceIdentity());
+            }
+        });
     }
     public static void capabilities(RegisterCapabilitiesEvent event){
         event.registerBlockEntity(appeng.api.AECapabilities.IN_WORLD_GRID_NODE_HOST,CONTROLLER_ENTITY.get(),(host,context)->host);

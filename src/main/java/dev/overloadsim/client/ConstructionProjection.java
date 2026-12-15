@@ -174,6 +174,21 @@ public final class ConstructionProjection {
         return start(new Preview(mc.level,host,-1,cells));
     }
 
+    public static boolean toggleResonance(dev.overloadsim.resonance.ResonanceChamberBlockEntity host) {
+        validateActive();
+        if(active!=null&&active.host==host){active=null;return false;}
+        var mc=Minecraft.getInstance();
+        if(!canStart(mc,host)||host.formed())return false;
+        var cells=new ArrayList<Cell>();
+        host.template().forEach((pos,state)->{
+            if(!pos.equals(host.getBlockPos())&&!state.isAir()) {
+                var color=state.is(dev.overloadsim.resonance.ResonanceContent.GLASS.get())?CYAN :state.is(dev.overloadsim.resonance.ResonanceContent.PORT.get())?VIOLET:PINK;
+                cells.add(new Cell(pos.immutable(),state,color));
+            }
+        });
+        return start(new Preview(mc.level,host,-1,cells));
+    }
+
     private static boolean canStart(Minecraft mc, BlockEntity host) {
         return host != null && mc.level != null && mc.player != null && mc.player.isAlive()
                 && host.getLevel() == mc.level && !host.isRemoved()
@@ -203,6 +218,7 @@ public final class ConstructionProjection {
                 || laser.deflectorLegacyLayout() != preview.deflectorLegacy
                 || laser.deflectorShapeVersion() != preview.deflectorShapeVersion)) return false;
         if (preview.host instanceof SimulationControllerBlockEntity chamber && chamber.visualSize() > 0) return false;
+        if (preview.host instanceof dev.overloadsim.resonance.ResonanceChamberBlockEntity resonance && resonance.formed()) return false;
         if (preview.host instanceof dev.overloadsim.workstation.HighEnergyWorkstationBlockEntity station && station.formed()) return false;
         for (var pos : preview.chunkAnchors) if (!loaded(preview.level, pos)) return false;
         return true;
@@ -246,6 +262,8 @@ public final class ConstructionProjection {
         if (preview.host instanceof LaserMachineBlockEntity laser
                 && dev.overloadsim.laser.ReceiverOpticalPorts.compatible(laser,cell.position()))
             receiverPart=laser.structureTemplate().get(cell.position().subtract(laser.getBlockPos()));
+        if(preview.host instanceof dev.overloadsim.resonance.ResonanceChamberBlockEntity)
+            return dev.overloadsim.resonance.ResonanceStructure.matches(cell.expected(),current);
         if(preview.host instanceof dev.overloadsim.workstation.HighEnergyWorkstationBlockEntity)
             return dev.overloadsim.workstation.WorkstationStructure.matches(cell.expected(),current);
         if (BuiltInRegistries.BLOCK.getKey(current.getBlock()).equals(INTERFACE)) {

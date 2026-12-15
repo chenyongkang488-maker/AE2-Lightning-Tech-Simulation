@@ -1,5 +1,50 @@
 # Changelog / 更新记录
 
+## [0.2.3]
+
+- 适配 AE2 Lightning Tech 2.1.5 的设备中枢，修复启动失败。线圈配置只对玩家自己的装备生效。新版 JEI 结构预览沿用上游布局，保留小窗口详情滚动。
+- 修复激光光源的粒子贴图和手册中共用部件的重复索引。机器专用配方不再进入原版配方书，仍可通过 JEI 查看。
+- 新增 7×7×7 激光共振加工室。六个独立光口可进料，使用 2、4 或 6 束相向激光加工三阶共振晶体。支持 JEI 结构预览、施工投影和自动搭建。
+- 缓解外部激光因网络更新延迟产生的闪烁。线圈挖掘不再产生粉色轨迹。
+- 新增客户端环状矩阵外观开关。关闭一体模型和爆发电弧可降低渲染负担，激光和加工保持运行。
+- Fixed startup with AE2 Lightning Tech 2.1.5. The device hub limits coil settings to your own equipment. JEI previews use the upstream layout and keep details scrollable in small windows.
+- Fixed the laser light particle texture and duplicate guide entries for shared laser parts. Machine recipes remain available in JEI and stay out of the vanilla recipe book.
+- Added the 7×7×7 Laser Resonance Chamber and three crystal tiers. Feed any of the six ports and supply one, two or three opposing pairs of beams. Supports JEI previews, projections and automatic construction.
+- Reduced laser flicker during delayed updates and removed pink trails from coil mining.
+- Added a client setting to hide unified ring models and burst arcs while keeping lasers and processing active.
+
+## [0.2.3-alpha.5]
+
+- 移除过载雷鸣线圈挖掘过程及破坏方块后的粉色粒子轨迹，保留原版碎屑、近战、蓄力和右键工具效果。
+- 新增客户端选项「环状矩阵一体化外观」。默认开启。关闭后四种环状矩阵保留原方块和贯穿激光，停绘一体模型及爆发电弧。保存设置后无需重建机器。
+- Removed pink mining trails from the Overload Lightning Coil for miners and nearby players. Vanilla debris, melee, charging and right-click tool effects remain.
+- Added a per-client option for unified ring matrix models. Disable it to show the original blocks without burst arcs. Beams and operation remain unchanged. Enabled by default, applies on save.
+
+## [0.2.3-alpha.4]
+
+- 修复激光续报稍迟时整束短暂消失的问题。仅外部光束画面最多延长 10 tick，收到停机或改道后立即更新。激光功率、收费、伤害、粒子和加工时间不变。
+- 外部激光使用常亮光芯和轻微流动的外层，工作站和共振室保留静态粉色细光束。透明机壳不再写入深度，减少玻璃遮挡。
+- Stabilize laser visuals during late renewals. The client can keep an optical beam visible for up to ten extra ticks. Explicit stops and route changes apply immediately. Power, billing, damage, particles and processing are unchanged.
+- Give external beams a steady bright core with gentle surface motion. Keep the thin pink interior rays static and prevent transparent machine panes from writing depth.
+
+## [0.2.3-alpha.3]
+
+- 共振室成型后保留六个进料光口的镂空模型，四角节点与棱边灯纹和独立方块一致。玻璃收口与状态灯同步对齐。原有结构无需换件。
+- Formed resonance chambers retain the six original open input ports. Glass meets each port at the block boundary and the lights follow the rail inlays.
+
+## [0.2.3-alpha.2]
+
+- 共振室换用粉紫像素外壳、无缝玻璃和分段自发光灯条。三阶晶体分别采用粉色单晶、青色双翼和紫色外环造型。
+- 升级旧共振室时请保留控制器，手动换成 67 个共振框架、144 块共振通光玻璃和 6 个共振进料光口。已装的专用光口可保留。旧件会让加工暂停，库存、流体和批次仍在。
+- 在工作台用 8 个同类激光框架或通光玻璃围住 1 个紫水晶碎片，单向合成 8 个对应专用件。其他激光设备配方不变。
+- The chamber requires dedicated frames, glass and input ports. Replace generic parts manually and reapply power to resume the pinned batch. New pixel icons and 3D crystal models reflect each tier.
+
+## [0.2.3-alpha.1]
+
+- 在 0.2.2 正式版基础上加入激光共振加工室、六个独立进料光口和三阶共振晶体。使用 2、4 或 6 束成对激光加工，控制器负责管理和成品输出。
+- 保留四档母岩配方、通用机械氟石与硫模拟、原初模块、上游 API 适配及 JEI 小窗口选取修复。旧共振测试存档保留共享光口和九格库存兼容逻辑。
+- Added the Laser Resonance Chamber, six independent input ports and three tiers of particle consumables on top of 0.2.2. Retained all four budding crystal grades, Mekanism mineral support, compact JEI picking and legacy resonance inventory recovery.
+
 ## [0.2.2]
 
 - 偏折矩阵支持六面独立光口，四种环状矩阵可平躺安装。为模拟室以外的多方块提供 JEI 结构预览与材料表。

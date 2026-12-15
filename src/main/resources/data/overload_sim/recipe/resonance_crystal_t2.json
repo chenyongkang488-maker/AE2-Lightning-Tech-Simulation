@@ -1,0 +1,35 @@
+{
+  "type": "overload_sim:laser_resonance",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "overload_sim:resonance_crystal_t1"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:netherite_ingot"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "ae2:singularity"
+      },
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "overload_sim:resonance_crystal_t2",
+      "count": 1
+    }
+  ],
+  "axis_ratios": [
+    1,
+    2
+  ],
+  "base_power": "4GFE",
+  "duration_ticks": 600
+}

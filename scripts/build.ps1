@@ -18,7 +18,7 @@ if ($GameTests) { $tasks += 'runGameTestServer' }
 if ($Client) { $tasks += 'runClient' }
 if ($Mekanism) { $tasks += '-PmekTests' }
 if ($CropTests) {
-    foreach ($file in @('MysticalAgriculture-1.21.1-8.0.28.jar', 'Cucumber-1.21.1-8.0.16.jar')) {
+    foreach ($file in @('MysticalAgriculture-1.21.1-8.0.30.jar', 'Cucumber-1.21.1-8.0.16.jar')) {
         if (-not (Test-Path -LiteralPath (Join-Path $projectRoot "libs/$file"))) {
             throw "Optional crop tests require libs/$file; see CONTRIBUTING.md."
         }

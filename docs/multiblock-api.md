@@ -86,3 +86,13 @@ SettlementVersion=2、Started 和输入修订号随任务保存。已启动批�
 已付款或已启动任务的产物物品暂时缺失（例如移除产物所属模组）时，控制器仍加载，原始 Outputs NBT 原样保存，停止计时、扣费及部分产物提交。`batch.hasUnresolvedOutputs()` 报告此状态；fits/flush 均返回 false。重新安装该模组并重启后重新解析原始任务；主动换晶则中断并退还旧预付费用。未知产物不能转换为空 ItemStack 后假装已完成任务。
 
 生存拆解控制器会把自身机器数据附在控制器物品上，避免大库存落成大量物品实体。玻璃和框架自身不拥有生产库存。第三方通过指令强制清除控制器或自行改变 NBT 时，应自行保留这些数据。
+
+## 0.2.3-alpha.2 激光共振 / Laser resonance
+
+成型、投影、自动搭建和 JEI 使用同一份 7×7×7 模板。控制器外需要 `laser_resonance_frame` ×67、`laser_resonance_glass` ×144、`laser_resonance_port` ×6，命名空间为 `overload_sim`。三种普通激光结构件不可替代。旧结构暂停，换件后重新接收来光。
+
+独立共振室的配方、六口接收、所有权、锁定库存与批次保存规则见 [Laser resonance API](laser-resonance-api.md)。旧公共签名与内部命名空间保持不变。
+
+### 共振室六口进料
+
+`overload_sim:laser_resonance_port` 是专用收光／进料块。六个局部面库存由控制器保存；控制器只输出，光口各自输入一格并共享输入流体槽。旧九格兼容取出、旧批次快照及公共签名保留，详见 [共振 API](laser-resonance-api.md)。

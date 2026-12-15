@@ -1,16 +1,21 @@
 # 闪电科技前置与 API 兼容
 
-本轮目标版本为闪电科技：模拟 0.2.2。窗口与自动回归使用已锁定的 AE2 Lightning Tech 2.1.2-beta4 及旧前置组合。
+闪电科技：模拟 0.2.3 面向 Minecraft 1.21.1、Java 21。默认使用 NeoForge 21.1.252，另测 21.1.268。详见 [11 组实测环境、客户端截图与已知问题](releases/0.2.3-verification.md)。
 
-## 前置组合
-
-| 用途 | AE2 | AE2 Lightning Tech | Thunderbolt Core | LDLib2 | JEI（可选） |
+| 用途 | AE2 | AE2 Lightning Tech | Thunderbolt Core | GuideME | JEI（可选） |
 | --- | --- | --- | --- | --- | --- |
-| 最新默认运行 | 19.2.18 | 2.1.2-beta4 | 2.0.3-beta3 | 2.2.42 all | 19.64.0.455 |
-| 先前 API 运行 | 19.2.18 | 2.1.2-beta2 | 2.0.3-beta2 | 不加载 | 19.44.0.403 |
-| 旧兼容运行 | 19.2.17 | 2.1.0 | 2.0.0 | 不加载 | 19.44.0.403 |
+| 默认运行 | 19.2.20 | 2.1.5 | 2.0.4 | 21.1.22 | 19.76.1.484 |
+| 旧预览 | 19.2.18 | 2.1.2-beta4 | 2.0.3-beta3 | 21.1.19 | 19.64.0.455 |
+| 先前 API | 19.2.18 | 2.1.2-beta2 | 2.0.3-beta2 | 21.1.19 | 19.44.0.403 |
+| 主体编译基线 | 19.2.17 | 2.1.0 | 2.0.0 | 21.1.19 | 19.44.0.403 |
 
-Minecraft 1.21.1、Java 21、NeoForge 21.1.252+、GuideME 21.1.19；其他整合包必须同时满足上游自己的前置范围。LDLib2 是新版 AE2LT 的必需依赖，本附属不把它打入 JAR，也不强迫旧版环境安装它。不能把 Forge 1.20.1 的同名 JAR 放入此环境。
+仅 beta4 测试组合加载 LDLib2 2.2.42。JEI 19.76.1.484 配套 MezzConfig 0.7.4。开发依赖由 [bootstrap](../scripts/bootstrap.ps1) 按[清单](../scripts/dependencies.json)下载并校验，不随模组分发。
+
+## 设备中枢和绑定
+
+AE2LT 2.1.5 将设备中枢的三个查询参数由 `Player` 扩展为 `LivingEntity`。主机、菜单与界面按完整方法签名匹配，每处只允许命中一个入口。仅对玩家查询补充线圈识别。支持装备目标的菜单通过 `isEntityEquipment()` 区分个人配置与其他穿戴者。服务端仍检查玩家、菜单、页签和原始物品身份。
+
+新版前置还会校验交互距离。频率卡测试让模拟玩家站到目标旁，并在提供距离检查的版本验证远距离请求会被拒绝。游戏中的距离限制保持原样。
 
 ## 互斥接入
 
@@ -28,20 +33,23 @@ Minecraft 1.21.1、Java 21、NeoForge 21.1.252+、GuideME 21.1.19；其他整合
 
 ## 构建与测试
 
-JEI 19.64 的布局入口使用 `ImmutableSize2i`。可选的 `jeiCompat` 源码集按真实字节码签名选择补丁，缩小类别高度并重建布局缓存。较小窗口的详情允许滚动，LDLib2 相机按视口比例取景，方块选中读取独立预览渲染器的射线命中结果。旧 JEI 沿用上游布局入口，滚轮仍经 JEI 原有分派。上游 beta4 的旧可选注入仍可能记录签名警告。
+可选的 `jeiCompat` 源码集按字节码签名启用。若 AE2LT 已提供现代布局入口 `ae2lt$fitMultiblockPreviewModern`，则由上游更新布局缓存。本附属独立处理小窗口高度和详情滚动。只有旧版 LDLib2 场景及渲染方法均匹配时，才应用相机和方块选取补丁。
+
+在 PowerShell 中按需运行以下各组。需要分开保留日志时，给每次运行指定不同的 `-PgameTestDirectory`。
+
+```powershell
+.\scripts\bootstrap.ps1
+.\gradlew.bat test runGameTestServer -PfluxTests -PmekTests -PcropTests -PjeiTests
+.\gradlew.bat runGameTestServer '-PneoForgeVersion=21.1.268' -PfluxTests -PmekTests -PcropTests -PjeiTests
+.\gradlew.bat runGameTestServer '-Pae2RuntimeVersion=19.2.18' '-PguideRuntimeVersion=21.1.19' '-Pae2ltRuntimeVersion=2.1.2-beta4' '-PthunderboltRuntimeVersion=2.0.3-beta3' -PjeiTests '-PjeiRuntimeVersion=19.64.0.455'
+.\gradlew.bat runGameTestServer '-Pae2RuntimeVersion=19.2.18' '-PguideRuntimeVersion=21.1.19' '-Pae2ltRuntimeVersion=2.1.2-beta2' '-PthunderboltRuntimeVersion=2.0.3-beta2' -PjeiTests '-PjeiRuntimeVersion=19.44.0.403'
+.\gradlew.bat runGameTestServer '-Pae2RuntimeVersion=19.2.17' '-PguideRuntimeVersion=21.1.19' '-Pae2ltRuntimeVersion=2.1.0' '-PthunderboltRuntimeVersion=2.0.0' -PjeiTests '-PjeiRuntimeVersion=19.44.0.403'
+```
 
 硫矿实测需同时传入 `-PmekTests -PsulfurTests`。将 `alltheores-3.2.0_neoforge_1.21.1.jar` 放入 `libs/`（SHA-256 `7de4018f8475874347bd8dc5b7551cad80c31446de8daae7c86aee5480f9c80a`）。AllTheOres 仅为此测试的硫矿提供方。
 
-最新环境：`gradlew.bat test runGameTestServer -PfluxTests -PmekTests -PcropTests -PjeiTests`。
-
-beta2：追加 `-Pae2ltRuntimeVersion=2.1.2-beta2 -PthunderboltRuntimeVersion=2.0.3-beta2 -PjeiRuntimeVersion=19.44.0.403`。
-
-旧环境：追加 `-Pae2RuntimeVersion=19.2.17 -Pae2ltRuntimeVersion=2.1.0 -PthunderboltRuntimeVersion=2.0.0 -PjeiRuntimeVersion=19.44.0.403`。
-
-实际验证结果另见本轮 release verification；版本范围接纳不代表验证过所有未来版本。窗口验收须另获电脑使用许可。此轮不替换用户实例、不远程发布。
-
 ## English
 
-Version 0.2.2 targets the published AE2LT 2.1.2-beta4 binary with Thunderbolt 2.0.3-beta3 and LDLib2 2.2.42. Main sources compile against AE2LT 2.1.0. The modernApi source set supplies the public extension implementations and the optional jeiCompat source set fits the upstream preview to the window. One collector/workbench path is active at a time. Modern hosts use LightningApi. Inactive-grid refunds retain their AE storage and durable debt handling. A narrowly scoped FE-buffer Mixin preserves coil operations missing from WorkbenchDevice.
+The default 0.2.3 runtime uses [AE2LT 2.1.5](https://github.com/AE2-Lightning-Tech-Reborn/AE2-Lightning-Tech-Reborn/releases/tag/2.1.5) with [Thunderbolt 2.0.4](https://github.com/AE2-Lightning-Tech-Reborn/Thunderbolt-Core-Reborn/releases/tag/2.0.4). The hub supports both player and living-entity signatures and restricts coil settings to personal menus. JEI uses the upstream layout when available. LDLib2 is loaded only for the beta4 fixture. Main sources compile against AE2LT 2.1.0. The modernApi source set supplies the public extension implementations and the optional jeiCompat source set fits the upstream preview to the window. One collector/workbench path is active at a time. Modern hosts use LightningApi. Inactive-grid refunds retain their AE storage and durable debt handling. A narrowly scoped FE-buffer Mixin preserves coil operations missing from WorkbenchDevice.
 
 Sources: [AE2LT beta4 release](https://github.com/AE2-Lightning-Tech-Reborn/AE2-Lightning-Tech-Reborn/releases/tag/2.1.2-beta4), [Thunderbolt beta3 release](https://github.com/AE2-Lightning-Tech-Reborn/Thunderbolt-Core-Reborn/releases/tag/2.0.3-beta3), [addon Issue #1](https://github.com/chenyongkang488-maker/AE2-Lightning-Tech-Simulation/issues/1).

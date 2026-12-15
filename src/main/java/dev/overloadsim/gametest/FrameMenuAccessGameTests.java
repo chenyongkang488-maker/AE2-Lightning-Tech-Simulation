@@ -28,6 +28,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(OverloadSimulation.ID)
 @PrefixGameTestTemplate(false)
 public final class FrameMenuAccessGameTests {
+    @GameTest(template="laser_empty")
+    public static void resonanceFarFrameAndDedicatedPortOpenOnlyTheirOwner(GameTestHelper h){
+        var host=ResonanceGameTests.build(h,Direction.NORTH);var player=player(h);
+        var frame=dev.overloadsim.resonance.ResonanceStructure.position(host.getBlockPos(),host.facing(),6,6,6);
+        click(h,player,frame);
+        h.assertTrue(player.containerMenu instanceof dev.overloadsim.resonance.ResonanceMenu&&player.containerMenu.stillValid(player),"far resonance frame opens its owning menu with frame distance");
+        player.containerMenu=player.inventoryMenu;click(h,player,host.port(Direction.UP));
+        h.assertTrue(player.containerMenu instanceof dev.overloadsim.resonance.ResonanceMenu&&player.containerMenu.stillValid(player),"dedicated port opens its owning resonance menu");
+        h.getLevel().setBlockAndUpdate(frame,Blocks.AIR.defaultBlockState());
+        h.assertTrue(!player.containerMenu.stillValid(player),"broken shell invalidates frame/port-anchored menu");
+        player.containerMenu=player.inventoryMenu;player.discard();h.succeed();
+    }
     @GameTest(template="laser_pedestal_empty")
     public static void allSevenLaserFrameClicksOpenTheirOwner(GameTestHelper h) {
         var controller = h.absolutePos(new BlockPos(12,10,12));

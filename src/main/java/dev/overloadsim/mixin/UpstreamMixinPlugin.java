@@ -20,6 +20,8 @@ public final class UpstreamMixinPlugin implements IMixinConfigPlugin {
         });
     }
     @Override public boolean shouldApplyMixin(String targetClassName,String mixinClassName) {
+        if (mixinClassName.endsWith(".EquipmentMenuMixin"))
+            return hasMethod(targetClassName, "isEntityEquipment()Z");
         if (mixinClassName.startsWith("dev.overloadsim.mixin.jei.")) {
             if (mixinClassName.endsWith("MultiblockSceneFitMixin"))
                 return JeiPreviewCompatibility.scenePatch(UpstreamMixinPlugin::hasMethod);
@@ -38,7 +40,7 @@ public final class UpstreamMixinPlugin implements IMixinConfigPlugin {
         } catch (ClassNotFoundException missing) {
             return false;
         } catch (java.io.IOException error) {
-            throw new IllegalStateException("Could not inspect optional JEI preview API " + owner, error);
+            throw new IllegalStateException("Could not inspect upstream API " + owner, error);
         }
     }
     @Override public String getRefMapperConfig() { return null; }

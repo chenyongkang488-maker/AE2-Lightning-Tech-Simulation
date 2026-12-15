@@ -1,5 +1,7 @@
 package dev.overloadsim.client;
 
+import dev.overloadsim.core.BeamTrace;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.overloadsim.ModContent;
@@ -74,7 +76,7 @@ public final class HighEnergyWorkstationRenderer implements BlockEntityRenderer<
         var solid=buffers.getBuffer(RenderType.entitySolid(InventoryMenu.BLOCK_ATLAS));
         if(host.workstationVisualsVisible()) {
             shell.draw(poses.last(),solid,solid,atlas,faceLight);
-            var glass=buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
+            var glass=buffers.getBuffer(RenderType.entityNoOutline(InventoryMenu.BLOCK_ATLAS));
             panes.draw(poses.last(),glass,glass,atlas,faceLight);
         }
         // Reacquire after the translucent pass; shader wrappers may switch their current segment.
@@ -88,6 +90,9 @@ public final class HighEnergyWorkstationRenderer implements BlockEntityRenderer<
                     OverlayTexture.NO_OVERLAY);
             poses.popPose();
         }
+        if (BeamTrace.ENABLED)
+            BeamTrace.record("station-draw", host.getLevel().getGameTime(), host.getBlockPos(), host.currentPower(), 0,
+                    host.currentPower() > host.laserThreshold() ? 1 : 0);
         if(host.currentPower()>host.laserThreshold()){
             // The existing fixed translucent beacon pass follows opaque geometry and writes colour only.
             var beam=buffers.getBuffer(RenderType.beaconBeam(InventoryMenu.BLOCK_ATLAS,true));

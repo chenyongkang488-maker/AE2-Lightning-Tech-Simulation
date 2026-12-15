@@ -111,8 +111,21 @@ def verify():
     for language in ('', '_zh_cn/'):
         guide = (ASSETS / f'ae2guide/{language}high-energy-workstation.md').read_text(encoding='utf-8')
         assert not any(legacy in guide for legacy in legacy_ids), 'public guide exposes retired part IDs'
-        for name in (CONTROLLER, *LEGACY_PARTS.values()):
-            assert f'overload_sim:{name}' in guide, f'missing public part: {name}'
+        # GuideME uses the item_ids front matter to choose one page per item.
+        owners = {item: [] for item in (CONTROLLER, *LEGACY_PARTS.values())}
+        for page in (ASSETS / 'ae2guide' / language).glob('*.md'):
+            sections = page.read_text(encoding='utf-8').split('---', 2)
+            if len(sections) != 3:
+                continue
+            items = re.search(r'(?m)^item_ids:\s*\n((?:[ \t]+-[^\n]*\n)+)', sections[1])
+            if items:
+                for item in re.findall(r'(?m)^\s*-\s*overload_sim:(\w+)', items[1]):
+                    if item in owners:
+                        owners[item].append(page.name)
+        for name, pages in owners.items():
+            expected = 'high-energy-workstation.md' if name == CONTROLLER else 'laser-particle.md'
+            assert pages == [expected], f'{language}{name} guide index: {pages}'
+        assert '](laser-particle.md)' in guide, 'Workstation must link to the shared parts guide'
 
     layout = read(ROOT / 'src/main/resources/assets/ae2/screens/overload_sim/workstation.json')
     assert layout['generatedBackground'] == {'width': 200, 'height': 238}, 'compact workstation window dimensions changed'

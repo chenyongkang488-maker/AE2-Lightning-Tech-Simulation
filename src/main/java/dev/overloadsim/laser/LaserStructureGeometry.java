@@ -78,7 +78,7 @@ public final class LaserStructureGeometry {
         var right = new BlockPos(u.getY() * f.getZ() - u.getZ() * f.getY(), u.getZ() * f.getX() - u.getX() * f.getZ(), u.getX() * f.getY() - u.getY() * f.getX());
         BlockPos center = centerOffset(kind, facing, receiverPedestalLayout, deflectorLegacyLayout, deflectorShapeVersion);
         int radius = kind == LaserKind.EMITTER ? 2 : 3;
-        boolean ring = kind == LaserKind.CONSTRAINT || kind == LaserKind.ENHANCEMENT || kind == LaserKind.BURST || kind == LaserKind.FOCUS;
+        boolean ring = kind.isRingMatrix();
         for (int x = -radius; x <= radius; x++) for (int y = -radius; y <= radius; y++) for (int z = ring ? 0 : -radius; z <= (ring ? 0 : radius); z++) {
             var offset = center.offset(right.getX() * x + u.getX() * y + f.getX() * z,
                     right.getY() * x + u.getY() * y + f.getY() * z,

@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Exercise the version ranges actually packaged for NeoForge. */
 class DependencyCompatibilityTest {
     @Test void acceptsOriginalAndCurrentAE2() throws Exception {
-        for (String version : List.of("19.2.17", "19.2.18")) assertAccepted("ae2", version);
+        for (String version : List.of("19.2.17", "19.2.18", "19.2.20")) assertAccepted("ae2", version);
     }
 
     @Test void permitsLaterAE2UpdatesWithinMajorVersion() throws Exception {
@@ -23,21 +23,22 @@ class DependencyCompatibilityTest {
     }
 
     @Test void acceptsMigratedLightningTechAndLaterMinorUpdates() throws Exception {
-        for (String version : List.of("2.1.0", "2.1.1", "2.1.2", "2.2.0")) assertAccepted("ae2lt", version);
+        for (String version : List.of("2.1.0", "2.1.1", "2.1.2", "2.1.5", "2.2.0")) assertAccepted("ae2lt", version);
     }
 
     @Test void acceptsOriginalAndLaterThunderboltUpdates() throws Exception {
-        for (String version : List.of("2.0.0", "2.0.2", "2.0.3", "2.1.0")) assertAccepted("thunderbolt", version);
+        for (String version : List.of("2.0.0", "2.0.2", "2.0.3", "2.0.4", "2.1.0")) assertAccepted("thunderbolt", version);
     }
 
     @Test void permitsGuidePatchUpdatesForThisMinecraftSeries() throws Exception {
-        for (String version : List.of("21.1.19", "21.1.20", "21.1.99")) assertAccepted("guideme", version);
+        for (String version : List.of("21.1.19", "21.1.20", "21.1.22", "21.1.99")) assertAccepted("guideme", version);
     }
 
     @Test void retainsMinecraftAndLoaderCompatibilityBoundaries() throws Exception {
         assertAccepted("minecraft", "1.21.1");
         assertAccepted("neoforge", "21.1.252");
         assertAccepted("neoforge", "21.1.255");
+        assertAccepted("neoforge", "21.1.268");
         assertRejected("minecraft", "1.21.2");
         assertRejected("neoforge", "21.1.251");
         assertRejected("neoforge", "21.2.0");

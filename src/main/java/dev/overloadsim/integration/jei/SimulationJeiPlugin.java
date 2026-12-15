@@ -41,17 +41,20 @@ public final class SimulationJeiPlugin implements IModPlugin {
     public static final RecipeType<TeslaRecipe> TESLA = RecipeType.create(
             "overload_sim", "transcendent_tesla", TeslaRecipe.class);
     public record TeslaRecipe() {}
+    private static final RecipeType<dev.overloadsim.resonance.ResonanceRecipe> RESONANCE=RecipeType.create("overload_sim","laser_resonance",dev.overloadsim.resonance.ResonanceRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return ModContent.id("machines"); }
 
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {
         var gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new WorkstationCategory(gui), new TranscendentTeslaCategory(gui),new StructurePreviewCategory(gui));
+        registration.addRecipeCategories(new WorkstationCategory(gui), new TranscendentTeslaCategory(gui),new StructurePreviewCategory(gui),new ResonanceCategory(gui));
     }
 
     @Override public void registerRecipes(IRecipeRegistration registration) {
         var level = Minecraft.getInstance().level;
         if (level != null) registration.addRecipes(WORKSTATION, WorkstationRecipes.recipes(level.getRecipeManager()));
+        if(level!=null)registration.addRecipes(RESONANCE,level.getRecipeManager().getAllRecipesFor(dev.overloadsim.resonance.ResonanceContent.RECIPE_TYPE.get()).stream().map(net.minecraft.world.item.crafting.RecipeHolder::value).toList());
+        registration.addIngredientInfo(new ItemStack(dev.overloadsim.resonance.ResonanceContent.PORT_ITEM.get()),VanillaTypes.ITEM_STACK,Component.translatable("jei.overload_sim.resonance.port_info"));
         registration.addRecipes(TESLA, List.of(new TeslaRecipe()));
         registration.addRecipes(StructurePreviewCategory.TYPE,StructurePreviewCatalog.layouts());
     }
@@ -59,9 +62,13 @@ public final class SimulationJeiPlugin implements IModPlugin {
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(WorkstationContent.CONTROLLER_ITEM.get()), WORKSTATION);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.TESLA_COIL.get()), TESLA);
+        registration.addRecipeCatalyst(new ItemStack(dev.overloadsim.resonance.ResonanceContent.CONTROLLER_ITEM.get()),RESONANCE);
     }
 
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(dev.overloadsim.client.ResonanceScreen.class,new mezz.jei.api.gui.handlers.IGuiContainerHandler<dev.overloadsim.client.ResonanceScreen>(){
+            @Override public java.util.Collection<mezz.jei.api.gui.handlers.IGuiClickableArea> getGuiClickableAreas(dev.overloadsim.client.ResonanceScreen screen,double x,double y){return screen.showsProcessingRecipes()?List.of(mezz.jei.api.gui.handlers.IGuiClickableArea.createBasic(91,90,18,22,RESONANCE)):List.of();}
+        });
         registration.addRecipeClickArea(HighEnergyWorkstationScreen.class, 91, 90, 18, 32, WORKSTATION);
     }
 
@@ -123,6 +130,23 @@ public final class SimulationJeiPlugin implements IModPlugin {
                     MachineSettings.intValue(MachineSettings.WORKSTATION_CYCLE_TICKS),
                     MachineSettings.intValue(MachineSettings.WORKSTATION_MAX_PARALLEL)), 82);
             line(graphics, Component.translatable("jei.overload_sim.workstation.materials_only"), 95);
+        }
+    }
+
+    private static final class ResonanceCategory extends MachineCategory<dev.overloadsim.resonance.ResonanceRecipe>{
+        ResonanceCategory(IGuiHelper gui){super(gui,RESONANCE,Component.translatable("block.overload_sim.laser_resonance_chamber"),new ItemStack(dev.overloadsim.resonance.ResonanceContent.CONTROLLER_ITEM.get()));}
+        @Override public int getHeight(){return 144;}
+        @Override public void setRecipe(IRecipeLayoutBuilder b,dev.overloadsim.resonance.ResonanceRecipe r,IFocusGroup f){
+            for(int i=0;i<r.inputs().size();i++){var in=r.inputs().get(i);b.addSlot(RecipeIngredientRole.INPUT,22+i%3*18,6+i/3*18).setStandardSlotBackground().addItemStacks(Arrays.stream(in.ingredient().getItems()).map(s->s.copyWithCount(in.count())).toList()).setCustomRenderer(VanillaTypes.ITEM_STACK,LargeStackJeiItemRenderer.INSTANCE);}
+            if(!r.results().isEmpty())b.addSlot(RecipeIngredientRole.OUTPUT,150,24).setStandardSlotBackground().addItemStack(r.results().getFirst().copy()).setCustomRenderer(VanillaTypes.ITEM_STACK,LargeStackJeiItemRenderer.INSTANCE);
+            WorkstationCategory.fluid(b,RecipeIngredientRole.INPUT,3,r.inputFluid(),r.inputFluid().getAmount());WorkstationCategory.fluid(b,RecipeIngredientRole.OUTPUT,201,r.resultFluid(),r.resultFluid().getAmount());
+        }
+        @Override public void draw(dev.overloadsim.resonance.ResonanceRecipe r,IRecipeSlotsView s,GuiGraphics g,double mx,double my){
+            arrow(g);line(g,Component.translatable("jei.overload_sim.resonance.ratios",r.axisRatios().toString(),LaserScreen.compact(r.basePower())),65);
+            line(g,Component.translatable("jei.overload_sim.resonance.time",r.durationTicks(),r.maxSpeed()),79);
+            line(g,Component.translatable("jei.overload_sim.resonance.balance",r.tolerancePercent()),93);
+            line(g,Component.translatable("jei.overload_sim.resonance.pairs",r.axisRatios().size()*2),107);
+            line(g,Component.translatable("jei.overload_sim.resonance.port_inputs"),121);
         }
     }
 

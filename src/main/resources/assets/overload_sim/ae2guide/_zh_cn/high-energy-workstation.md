@@ -5,9 +5,6 @@ navigation:
   parent: overload_sim:overload-simulation.md
 item_ids:
   - overload_sim:high_energy_workstation
-  - overload_sim:laser_frame
-  - overload_sim:laser_glass
-  - overload_sim:laser_optical_port
 ---
 
 # 强能工作站
@@ -19,6 +16,8 @@ item_ids:
 控制器在闪电装配室中制造：64 个过载处理工厂、16 个闪电坍缩矩阵、64 个过载处理器，消耗 256 个极高压与 2,000,000 FE。
 
 ## 搭建与激光输入
+
+激光框架、通光玻璃和光口的用法见[激光与粒子](laser-particle.md)。
 
 外尺寸为 7×7×7，需要 1 个控制器、1 个激光光口、141 个激光框架和 75 个激光通光玻璃。局部坐标 x 向右、y 向上、z 朝内，各轴范围为 0～6。控制器位于 (3,0,0)，正面朝外；光口位于 (3,3,6)。顶面、底面和背墙除这两个位置外全部使用框架；其余三面在框架边界内各填 5×5 玻璃。内部 5×5×5 空间留空。
 
@@ -60,3 +59,6 @@ item_ids:
 选配方时先比较可执行并行数，再依次按 `priority`、输入种类数、总物品需求量降序比较，最后按配方 ID 排序。覆盖 `data/overload_sim/recipe/transcendent_crystal.json` 可修改超限水晶专属配方。修改后执行 `/reload`。
 
 Java 扩展在 common setup 调用 `WorkstationRecipes.registerSource(id, source)`，返回最终 RecipeManager 中当前可执行的 `Entry(id, recipe)`，保留材料判断及组件。自定义来源改变后调用 `WorkstationRecipes.invalidate()`。`WorkstationBuffer.count(slot)` 读取数量，普通提取返回合法物品堆叠。完整参考见 `docs/workstation-api.md`。
+
+
+[激光共振加工室](laser-resonance.md) 使用独立六口多束配方，可加工三阶粒子耗材。

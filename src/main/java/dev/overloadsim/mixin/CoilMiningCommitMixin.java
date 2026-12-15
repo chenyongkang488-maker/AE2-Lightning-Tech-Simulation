@@ -27,6 +27,6 @@ public class CoilMiningCommitMixin {
     private void commit(BlockPos pos,CallbackInfoReturnable<Boolean> cir){
         var attempt=overloadSim$attempts.pop();if(!CoilModules.isCoil(attempt.tool)||!cir.getReturnValueZ())return;
         if(!attempt.removed){cir.setReturnValue(false);return;}
-        CoilEnergy.INSTANCE.tryConsume(attempt.tool,player,SimulationConfig.COIL_MINING_FE.get());CoilMining.spark(player,pos.getCenter());
+        CoilEnergy.INSTANCE.tryConsume(attempt.tool,player,SimulationConfig.COIL_MINING_FE.get());
     }
 }

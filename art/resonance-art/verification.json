@@ -1,0 +1,182 @@
+{
+  "date": "2026-10-25",
+  "scope": "Resonance seamless artwork over approved alpha.8",
+  "geometry": {
+    "shell_boxes": 45,
+    "glass_quads": 24,
+    "shell_triangles": 588,
+    "crystal_editor_meshes": 1,
+    "physical_cells": 218,
+    "port_elements": 20
+  },
+  "blockbench": {
+    "version": "5.2.2",
+    "mcp": "1.10.1",
+    "native_project_exports": 6,
+    "actual_preview_images": 9,
+    "grid_settings_restored": true,
+    "native_texture_normalization": "original PNG bytes restored after native canvas export; geometry untouched"
+  },
+  "junit": {
+    "tests": 151,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gametest": {
+    "current": 598,
+    "legacy": 598,
+    "failed": 0
+  },
+  "resource_checks": 8,
+  "review": {
+    "critical": 0,
+    "important": 4,
+    "minor": 1,
+    "all_resolved": true,
+    "rounds": 1
+  },
+  "historical_artifacts_preserved": 29,
+  "preview_jar": {
+    "path": "build/resonance-art/preview/lightning-tech-simulation-0.2.2-alpha.8-art-preview.jar",
+    "sha256": "3b97ae292d84fbdfeebadf30289cdcb132e37c0681f8f51eaee7e8e9863c525c"
+  },
+  "window_acceptance": {
+    "status": "passed",
+    "date": "2026-10-25",
+    "world": "resonance-art-20261025",
+    "runtime": {
+      "minecraft": "1.21.1",
+      "neoforge": "21.1.252",
+      "ae2": "19.2.18",
+      "ae2lt": "2.1.2-beta2",
+      "thunderbolt": "2.0.3-beta2",
+      "mod": "source-built0.2.2-alpha.8 artwork preview"
+    },
+    "resolution": {
+      "game": [
+        854,
+        480
+      ],
+      "window_including_frame": [
+        856,
+        511
+      ],
+      "gui_scale": 2
+    },
+    "control": "Minecraft MCP preferred for commands, optics UI and queries; authorized @oai/sky for actual window screenshots/native GUI where MCP screenshot/key/coordinate paths were insufficient",
+    "checks": {
+      "north_east_south_west_shells": "passed",
+      "transparent_continuous_windows": "passed",
+      "real_six_port_powers": "six faces100k FE; [1,1,1] recipe working",
+      "up_down_material_planes": "UP diamond and DOWN nether star visible as full faces",
+      "port_removal": "physical framework/glass grid restored; no synthetic crystal/material residue",
+      "legacy_shared_port": "reformed; DOWN port opened with60 nether stars retained",
+      "dedicated_port_rebuild": "reformed",
+      "cave_air": "explicit setblock242,82,240 acknowledged; shell remained formed",
+      "far_shell": "camera243.5,185,330.5 to controller240,80,240, distance>135; whole shell visible",
+      "client_chunk_reload": "teleported to2000.5,150,2000.5 and returned; shell/materials restored",
+      "jei_icons": "controller/new input port and distinct32px I/II/III icons",
+      "jei_structure": "7x7x7;1 controller+67 frame+144 glass+6 ports=218; layer1/7 visible",
+      "world_save_and_reentry": "saved to title, selected exact resonance-art-20261025 world, reentered; shell/central crystal/materials visible"
+    },
+    "cleanup": {
+      "normal_save_to_title_count": 2,
+      "quit_via_title_button": true,
+      "minecraft_window_count_after_exit": 0,
+      "launcher_exit_code": 0,
+      "client_log_build_successful": true,
+      "options_restored_byte_exact": true,
+      "options_sha256": "93c44d28bec2e3320e387a8121f369f801881b0c8f4d7e3a9b77bdd2f763e6b8",
+      "temporary_jei_search_cleared": true,
+      "temporary_native_ime_shift_reversed": true
+    },
+    "evidence": [
+      {
+        "path": "window/05-north-formed.png",
+        "sha256": "41a89bb5c65fb618786b288556dd3dfa004934dd2df498d35231b81c19935cb1"
+      },
+      {
+        "path": "window/11-six-powers-confirmed.png",
+        "sha256": "91874cc9d0910d6d28c05dafca03c6386708bfb7e8eb23a9ae176ceac72c6432"
+      },
+      {
+        "path": "window/13-east-facing-clear.png",
+        "sha256": "aac5b7dbafbed6ef1a26f2870f7aa373450fb1c5d2ae6aa128482428de080578"
+      },
+      {
+        "path": "window/15-south-facing-clear.png",
+        "sha256": "112955901820697c94fc3d045691bdcf92784df290f3a643f9f537dd57f1482f"
+      },
+      {
+        "path": "window/18-west-confirmed.png",
+        "sha256": "d9a629aee0f68061e4e6c48e566d1c44674d546a0b81a7d2e827bea627dcea56"
+      },
+      {
+        "path": "window/19-top-port.png",
+        "sha256": "f9cecdee68391381fb03f254efc7e47cb1b524feb0035b0e5cebe2b71c4d2733"
+      },
+      {
+        "path": "window/20-top-material.png",
+        "sha256": "7b6e7ad8bcf0d89326e2b2ecf0b018025a1439087554a6345ce436573f47de80"
+      },
+      {
+        "path": "window/22-bottom-material-confirmed.png",
+        "sha256": "39f6e8587684ecf6a88b0f89288568b8cfefeac848f5d905cb87ab5cf4c926b9"
+      },
+      {
+        "path": "window/24-bottom-port-removed.png",
+        "sha256": "322bd74e02c5afd22e7202e408fd7912aff0ab69b6d51025d3be5a720f75526a"
+      },
+      {
+        "path": "window/26-restored-port-inventory.png",
+        "sha256": "e464bf301a14bc8afc8860d4fc8f3b5331cc7ef215d1c9c90df0f4997368af8a"
+      },
+      {
+        "path": "window/27-rebuilt-with-cave-air.png",
+        "sha256": "58e494b0b70d9210e54e60d8159cf6c5332bb1b6c876968a7887ba9084b81cfa"
+      },
+      {
+        "path": "window/29-far-shells-clear.png",
+        "sha256": "002f9bf262b21747bb0a093c3e28653ebdaccd6cb50a149f200f07e0097d0e4f"
+      },
+      {
+        "path": "window/31-return-after-unload.png",
+        "sha256": "65201ec00c33007586ac5224449d40cefa3fa7ef58e7e43b71e9cea636a9710f"
+      },
+      {
+        "path": "window/33-cave-air-set.png",
+        "sha256": "d8a930c92b1891349270b222e85284c745d1bc0bb1b1ebb09bdd2f1ea0f0b2ae"
+      },
+      {
+        "path": "window/34-jei-icons.png",
+        "sha256": "e0309a0d6babe2b2fcc580cb1e2a4d638cbaeeeabbfba7ef044c70bc787254f0"
+      },
+      {
+        "path": "window/35-jei-structure.png",
+        "sha256": "d7c4d3146c86839f148af1362c06b5410aec116cc4b9ac1937bc4b823ee811bc"
+      },
+      {
+        "path": "window/36-jei-layer.png",
+        "sha256": "7da8bb4992ee992d6cfae12fe9628e9c57b755185d06cdb50bca4fe5ecf863d4"
+      },
+      {
+        "path": "window/37-world-reentry.png",
+        "sha256": "c710d87d65dee6d2e9eb7fa666e8088f4a0c49879662a4ada50f2619ece36135"
+      }
+    ],
+    "limitations": [
+      "No third-party shader/renderer compatibility or FPS benchmark is claimed.",
+      "Far-teleport client chunk reloading and same-process save-to-title/world reentry were inspected; this was not a second full JVM launch."
+    ],
+    "fixture_notes": [
+      "Only an isolated copy of alpha28 was modified; original worlds, instances and all29 prior release artifacts remain unchanged.",
+      "World-only visual recipes and emitters reused prior fixtures; no production recipe was changed.",
+      "Initial scene clearance clipped the lower emitter port; its original fixture was rebuilt and six real100k powers were then confirmed.",
+      "Two Windows lock-screen pauses interrupted inspection; no app input was issued while locked.",
+      "Raw first-frame/incorrect-target diagnostic screenshots are excluded from accepted evidence."
+    ]
+  },
+  "installed": false,
+  "published": false
+}

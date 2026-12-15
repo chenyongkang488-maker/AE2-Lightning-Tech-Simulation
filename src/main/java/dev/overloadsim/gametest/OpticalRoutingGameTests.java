@@ -62,7 +62,14 @@ public final class OpticalRoutingGameTests {
             h.assertTrue(source.segments().isEmpty() && deflector.currentPower() == 0, "disabling an active input clears its existing upstream route immediately");
             source.setEnabled(false); h.succeed();
         };
-        if (h.getLevel().getGameTime() % 20 == 0) h.runAfterDelay(1,validate); else validate.run();
+        // Inspect the existing path synchronously between payment boundaries. Other tests in
+        // this batch advance/restore the shared world clock; deferring one tick can charge
+        // this finite-energy source again before this assertion runs.
+        long inspectionTime=h.getLevel().getGameTime();
+        try {
+            if(inspectionTime%20==0)((net.minecraft.world.level.storage.ServerLevelData)h.getLevel().getLevelData()).setGameTime(inspectionTime+1);
+            validate.run();
+        } finally {((net.minecraft.world.level.storage.ServerLevelData)h.getLevel().getLevelData()).setGameTime(inspectionTime);}
     }
 
     @GameTest(template="laser_empty")

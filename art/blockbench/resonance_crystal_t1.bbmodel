@@ -1,0 +1,978 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "resonance_crystal_t1",
+  "resolution": {
+    "width": 32,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "Prism 0",
+      "from": [
+        7.5,
+        14.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        15.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            17.0,
+            1.0,
+            15.0,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            1.0,
+            17.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            1.0,
+            17.0,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            1.0,
+            17.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            1.0,
+            17.0,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            1.0,
+            17.0,
+            2.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "387a7607-ab16-5e11-a7b1-46178c1e3d2f",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 1",
+      "from": [
+        6.5,
+        13.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        14.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            19.0,
+            3.0,
+            13.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            3.0,
+            19.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            14.0,
+            3.0,
+            18.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            18.0,
+            3.0,
+            14.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            3.0,
+            19.0,
+            4.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            3.0,
+            19.0,
+            4.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "f7afaf01-bf0c-542e-b688-72e9a12faa15",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 2",
+      "from": [
+        5.5,
+        12.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        13.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            21.0,
+            5.0,
+            11.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            11.0,
+            5.0,
+            21.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12.0,
+            5.0,
+            20.0,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            20.0,
+            5.0,
+            12.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            11.0,
+            5.0,
+            21.0,
+            6.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            11.0,
+            5.0,
+            21.0,
+            6.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "3d52c2ed-a087-5c32-84dc-eb49b1e53678",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 3",
+      "from": [
+        4.5,
+        11.0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        12.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            23.0,
+            7.0,
+            9.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            9.0,
+            7.0,
+            23.0,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            7.0,
+            22.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            22.0,
+            7.0,
+            10.0,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            9.0,
+            7.0,
+            23.0,
+            8.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            9.0,
+            7.0,
+            23.0,
+            8.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "77d9213e-fb28-548a-8141-98f50e2637b7",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 4",
+      "from": [
+        4.5,
+        8.0,
+        4.5
+      ],
+      "to": [
+        11.5,
+        11.0,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            23.0,
+            10.0,
+            9.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            9.0,
+            10.0,
+            23.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            10.0,
+            22.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            22.0,
+            10.0,
+            10.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            9.0,
+            10.0,
+            23.0,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            9.0,
+            10.0,
+            23.0,
+            11.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "13dc267b-3e4b-5a54-883c-c879fede1086",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 5",
+      "from": [
+        5.0,
+        6.5,
+        5.0
+      ],
+      "to": [
+        11.0,
+        8.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            22.0,
+            16.0,
+            10.0,
+            19.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            16.0,
+            22.0,
+            19.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            11.0,
+            16.0,
+            21.0,
+            19.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            21.0,
+            16.0,
+            11.0,
+            19.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            16.0,
+            22.0,
+            17.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            16.0,
+            22.0,
+            17.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "f3052308-7eb6-5f13-84f1-f7a381f49753",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 6",
+      "from": [
+        6.0,
+        5.0,
+        6.0
+      ],
+      "to": [
+        10.0,
+        6.5,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            20.0,
+            19.0,
+            12.0,
+            22.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12.0,
+            19.0,
+            20.0,
+            22.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            13.0,
+            19.0,
+            19.0,
+            22.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            19.0,
+            19.0,
+            13.0,
+            22.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12.0,
+            19.0,
+            20.0,
+            20.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            12.0,
+            19.0,
+            20.0,
+            20.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "23e8e24b-c1f8-544a-9b4e-978af20613bd",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 7",
+      "from": [
+        7.0,
+        4.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        5.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            18.0,
+            22.0,
+            14.0,
+            24.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            14.0,
+            22.0,
+            18.0,
+            24.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            22.0,
+            17.0,
+            24.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            17.0,
+            22.0,
+            15.0,
+            24.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            14.0,
+            22.0,
+            18.0,
+            23.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            14.0,
+            22.0,
+            18.0,
+            23.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "c2d83899-1224-59bd-83e0-ad4ccb563fae",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Prism 8",
+      "from": [
+        7.5,
+        3.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        4.0,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            17.0,
+            24.0,
+            15.0,
+            25.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            24.0,
+            17.0,
+            25.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            24.0,
+            17.0,
+            25.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            24.0,
+            17.0,
+            25.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            24.0,
+            17.0,
+            25.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            15.0,
+            24.0,
+            17.0,
+            25.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "3901ba83-bfe6-547e-b39d-424a10dc4f6f",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Socket 9",
+      "from": [
+        5.0,
+        3.5,
+        6.0
+      ],
+      "to": [
+        11.0,
+        4.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            22.0,
+            24.0,
+            10.0,
+            25.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            24.0,
+            22.0,
+            25.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            24.0,
+            22.0,
+            25.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            24.0,
+            22.0,
+            25.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            24.0,
+            22.0,
+            25.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            10.0,
+            24.0,
+            22.0,
+            25.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "819dc335-be44-50b4-b384-ea00b7e77cc7",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Socket 10",
+      "from": [
+        3.0,
+        0.5,
+        5.5
+      ],
+      "to": [
+        13.0,
+        3.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            26.0,
+            25.0,
+            6.0,
+            31.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            6.0,
+            25.0,
+            26.0,
+            31.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            6.0,
+            25.0,
+            26.0,
+            31.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            6.0,
+            25.0,
+            26.0,
+            31.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            6.0,
+            25.0,
+            26.0,
+            26.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            6.0,
+            25.0,
+            26.0,
+            26.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "aa580966-0400-5f52-8a27-2a18be9ca3c7",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    },
+    {
+      "name": "Socket 11",
+      "from": [
+        4.0,
+        0.0,
+        6.0
+      ],
+      "to": [
+        12.0,
+        0.5,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            24.0,
+            31.0,
+            8.0,
+            32.0
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            8.0,
+            31.0,
+            24.0,
+            32.0
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            8.0,
+            31.0,
+            24.0,
+            32.0
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            8.0,
+            31.0,
+            24.0,
+            32.0
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            8.0,
+            31.0,
+            24.0,
+            32.0
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            8.0,
+            31.0,
+            24.0,
+            32.0
+          ]
+        }
+      },
+      "type": "cube",
+      "uuid": "e04f37fb-fe63-57f1-ad7b-4a1709c03eac",
+      "box_uv": false,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "autouv": 0
+    }
+  ],
+  "outliner": [
+    "387a7607-ab16-5e11-a7b1-46178c1e3d2f",
+    "f7afaf01-bf0c-542e-b688-72e9a12faa15",
+    "3d52c2ed-a087-5c32-84dc-eb49b1e53678",
+    "77d9213e-fb28-548a-8141-98f50e2637b7",
+    "13dc267b-3e4b-5a54-883c-c879fede1086",
+    "f3052308-7eb6-5f13-84f1-f7a381f49753",
+    "23e8e24b-c1f8-544a-9b4e-978af20613bd",
+    "c2d83899-1224-59bd-83e0-ad4ccb563fae",
+    "3901ba83-bfe6-547e-b39d-424a10dc4f6f",
+    "819dc335-be44-50b4-b384-ea00b7e77cc7",
+    "aa580966-0400-5f52-8a27-2a18be9ca3c7",
+    "e04f37fb-fe63-57f1-ad7b-4a1709c03eac"
+  ],
+  "textures": [
+    {
+      "uuid": "105407cc-ed06-5ad0-889b-206ec943a24c",
+      "name": "resonance_crystal_t1.png",
+      "folder": "item",
+      "namespace": "overload_sim",
+      "relative_path": "../../src/main/resources/assets/overload_sim/textures/item/resonance_crystal_t1.png",
+      "uv_width": 32,
+      "uv_height": 32,
+      "width": 32,
+      "height": 32,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABdklEQVR4nGNgGMrg/8c//7Uk3P9TYgYTJZq11b0ZBgRoSbj//z/j+n9QCPwPXA3G5IYEE8MAA0ZSFIN8efXKDgaGNTcYGCJVGRiW30ZI7rzCsO7uPYbaV/sYrr3YyUi7EFhzA5W/8woEu+swBGX5kWwcI8k+BwGQ70EALQRAABQKIEBsSLCQ7XM0i0EhAAbTIA4gFrAwUAtAHQKLhtqGfVR2QIgG9lCA+RwWBdM2EW0kaQ4YjQIiAalRwMQwwIBpSDjg2oudjNoNBZCcgF4AwXIBGYUQ0Q7AmxOgxTCyQ+hfEO0krxAiC4DbAm/+I9oDIDpw9f+1ep1ktQmYyHIFclTAomBAc8HOK2RVxRQBeLOMguYYCAx4OcBIrMIlJm0k+TLmTBVRZjPikgAF64K+FQzUAAlFETgLJkZ8DiBkMLiZBuof6HgQdAQuBzDhtcCpEIzJBcToZ2IYYMA00A5gxCVBaacTHZCcCGGgNWEdRQ6pXhCE1w4AC3ezZUdpu/oAAAAASUVORK5CYII="
+    }
+  ]
+}

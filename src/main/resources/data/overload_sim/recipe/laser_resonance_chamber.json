@@ -1,0 +1,37 @@
+{
+  "type": "ae2lt:lightning_assembly",
+  "priority": 0,
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "overload_sim:high_energy_workstation"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "overload_sim:laser_deflector_matrix"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "overload_sim:laser_focus_matrix"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "overload_sim:transcendent_crystal"
+      },
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "overload_sim:laser_resonance_chamber",
+    "count": 1
+  },
+  "totalEnergy": 4000000,
+  "lightningCost": 512,
+  "lightningTier": "extreme_high_voltage"
+}

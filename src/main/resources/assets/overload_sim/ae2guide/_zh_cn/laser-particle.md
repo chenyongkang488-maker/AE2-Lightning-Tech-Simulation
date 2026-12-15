@@ -122,6 +122,8 @@ F.....F
 
 Java 在 common setup 通过 `dev.overloadsim.api.LaserExtensions` 注册扩展。`registerModifier` 修改光强和射程；`registerTarget` 接收光束，其 `deactivate` 释放来源；`registerFuelProvider` 提供可稳定 `match/resolve` 的耗材 ID；`registerEnergySink` 返回实际接收的 long FE，模拟时不能修改资源。重复 ID 拒绝注册，完整参考见 `docs/laser-particle-api.md`。
 
+在「模组 → 闪电科技：模拟 → 配置 → 客户端显示设置 → 渲染」中关闭「环状矩阵一体化外观」，可以降低大量矩阵同时可见时的绘制开销。约束、强化、爆发和聚焦矩阵会显示搭建时的方块，爆发电弧也会隐藏。激光、费用和加工照常。此设置默认开启，每位玩家独立选择，保存后无需拆装。
+
 ## 平躺与旧偏折结构
 
 约束、强化、爆发、聚焦矩阵放置时沿用视线定向：上下看可放成水平环面，激光沿竖直轴穿过；水平看则为竖立环面。竖直光路的施工上方固定朝北，环心在控制器北三格。先确认投影方向，再自动搭建；用扳手转向后，原壳体不会自动搬动，须按新投影调整。

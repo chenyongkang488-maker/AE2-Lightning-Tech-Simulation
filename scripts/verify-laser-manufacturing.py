@@ -75,7 +75,7 @@ def verify():
             for key, expected in {'block.ae2.quartz_glass':'石英玻璃','block.ae2.dense_energy_cell':'致密能源元件'}.items():
                 if language.get(key)!=expected: errors.append(f'AE2 {version}: unexpected translation for {key}')
     if errors: raise SystemExit('\n'.join(errors))
-    print(f'PASS: {len(ASSEMBLY)+2} laser recipes, 18 preserved manufacturing recipes, deleted recovery recipes and pinned JAR material mappings')
+    print(f'PASS: {len(ASSEMBLY)+2} laser recipes, {len(legacy["RECIPES"])} manufacturing recipes, deleted recovery recipes and pinned JAR material mappings')
 
 if __name__ == '__main__':
     verify()

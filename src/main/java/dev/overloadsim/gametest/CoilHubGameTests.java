@@ -45,6 +45,33 @@ public class CoilHubGameTests {
         h.assertTrue(s.getItem().use(h.getLevel(),p,InteractionHand.MAIN_HAND).getResult()!=net.minecraft.world.InteractionResult.CONSUME&&!p.isUsingItem(),"wrench air use cannot start a lightning charge");
         CoilModules.setCore(s,ItemStack.EMPTY);h.assertTrue(!appeng.util.InteractionUtil.canWrenchRotate(s),"removing core disables wrench");h.succeed();
     }
+    @GameTest(template="empty")
+    public static void hubOnlyConfiguresTheViewersOwnCoil(GameTestHelper h) throws ReflectiveOperationException {
+        var owner = player(h);
+        var stack = wrench();
+        owner.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        var personal = new DeviceHubMenu(5, owner.getInventory(), DeviceHubMenu.TAB_RAILGUN);
+        h.assertTrue(dev.overloadsim.compat.CoilHubAccess.isPersonal(personal), "normal hub belongs to its player");
+        var extended = java.util.Arrays.stream(DeviceHubMenu.class.getConstructors())
+                .filter(c -> c.getParameterCount() == 4 && c.getParameterTypes()[3] == net.minecraft.world.entity.LivingEntity.class)
+                .findFirst();
+        if (extended.isPresent()) {
+            var other = new net.minecraft.world.entity.decoration.ArmorStand(h.getLevel(), 0, 0, 0);
+            var equipment = (DeviceHubMenu) extended.get().newInstance(6, owner.getInventory(), DeviceHubMenu.TAB_RAILGUN, other);
+            equipment.setPlayer(owner);
+            owner.containerMenu = equipment;
+            h.assertTrue(!dev.overloadsim.compat.CoilHubAccess.isPersonal(equipment), "separate wearer is detected");
+            var config = (dev.overloadsim.compat.CoilHubAccess.Configuration) equipment;
+            h.assertTrue(!config.overloadSim$configure(owner, 5, 0) && CoilWrench.active(stack),
+                    "a different wearer's menu must not change the viewer's coil");
+            var own = (DeviceHubMenu) extended.get().newInstance(7, owner.getInventory(), DeviceHubMenu.TAB_RAILGUN, owner);
+            owner.containerMenu = own;
+            own.setPlayer(owner);
+            h.assertTrue(((dev.overloadsim.compat.CoilHubAccess.Configuration) own).overloadSim$configure(owner, 5, 0)
+                    && !CoilWrench.active(stack), "extended constructor still binds the player's own coil");
+        }
+        h.succeed();
+    }
     private static ItemStack wrench(){var s=coil();CoilModules.install(s,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("overload_sim:wrench_module"))));CoilConfiguration.apply(s,5,1);return s;}
     @GameTest(template="empty")
     public static void nativeHubRejectsStalePacketsAndPreservesOldSettings(GameTestHelper h){

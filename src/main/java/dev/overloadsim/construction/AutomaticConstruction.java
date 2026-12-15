@@ -171,7 +171,8 @@ public final class AutomaticConstruction {
         if(!plan.available().getAsBoolean())return false;
         for(var pos:plan.cells().keySet())if(dev.overloadsim.laser.LaserStructureIndex.occupiedByOther(host.getLevel(),pos,host)
                 ||dev.overloadsim.multiblock.SimulationStructureIndex.occupiedByOther(host.getLevel(),pos,host)
-                ||dev.overloadsim.workstation.WorkstationStructureIndex.occupiedByOther(host.getLevel(),pos,host))return false;
+                ||dev.overloadsim.workstation.WorkstationStructureIndex.occupiedByOther(host.getLevel(),pos,host)
+                ||dev.overloadsim.resonance.ResonanceStructureIndex.occupiedByOther(host.getLevel(),pos,host))return false;
         return true;
     }
     private static boolean replaceable(BlockEntity host,BlockPos pos) {
